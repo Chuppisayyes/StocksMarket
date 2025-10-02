@@ -1,0 +1,63 @@
+﻿@page "/chart"
+@inject HttpClient Http
+@inject IJSRuntime JS
+
+<h3>Biểu đồ giá chứng khoán</h3>
+
+<div class="row mb-3">
+    <div class="col-md-4">
+        <label>Chọn mã:</label>
+        <select class="form-select" @bind="selectedSymbol">
+            @foreach (var s in symbols)
+            {
+                <option value="@s">@s</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-8">
+        <label>Khung thời gian:</label>
+        <div class="btn-group">
+            @foreach (var tf in timeframes)
+            {
+                <button class="btn btn-outline-primary" @onclick="() => ChangeTimeframe(tf)">@tf</button>
+            }
+        </div>
+    </div>
+</div>
+
+<canvas id="stockChart" width="800" height="400"></canvas>
+
+@code {
+    private string selectedSymbol = "AAPL";
+    private string selectedTimeframe = "1d";
+    private List<string> symbols = new() { "AAPL", "MSFT", "TSLA", "AMZN", "GOOG" };
+    private string[] timeframes = { "1m","15m","30m","1h","4h","1d","1w","1mth","1y" };
+
+    private async Task LoadChart(ChangeEventArgs? e = null)
+    {
+        var url = $"https://localhost:5001/api/stocks/{selectedSymbol}?timeframe={selectedTimeframe}";
+        var data = await Http.GetFromJsonAsync<StockChartDto>(url);
+
+        if (data != null)
+        {
+            await JS.InvokeVoidAsync("stockChartInterop.renderChart", "stockChart", data.Labels, data.Prices, $"{selectedSymbol} ({selectedTimeframe})");
+        }
+    }
+
+    private async Task ChangeTimeframe(string tf)
+    {
+        selectedTimeframe = tf;
+        await LoadChart();
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadChart();
+    }
+
+    public class StockChartDto
+    {
+        public List<string> Labels { get; set; } = new();
+        public List<decimal> Prices { get; set; } = new();
+    }
+}

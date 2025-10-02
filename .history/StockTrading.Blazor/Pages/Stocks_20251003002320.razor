@@ -1,0 +1,81 @@
+@page "/realtime"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+
+<h3>📈 Realtime Stock Prices</h3>
+
+<div class="mb-3">
+    <input @bind="symbol" placeholder="Nhập mã (VD: AAPL, TSLA, MSFT, BINANCE:BTCUSDT)" />
+    <button class="btn btn-primary" @onclick="Subscribe">Subscribe</button>
+</div>
+
+@if (prices.Count == 0)
+{
+    <p><i>Chưa có dữ liệu realtime...</i></p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Price</th>
+                <th>Thời gian</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in prices)
+        {
+            <tr>
+                <td>@item.Key</td>
+                <td>@item.Value</td>
+                <td>@DateTime.Now.ToString("HH:mm:ss")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <h4>📊 Biểu đồ giá</h4>
+    <MudChart ChartType="ChartType.Line" Labels="@labels" Datasets="@datasets" />
+}
+
+@code {
+    private string symbol = "AAPL"; // mặc định
+    private Dictionary<string, decimal> prices = new();
+
+    // Chart data
+    private List<string> labels = new();
+    private List<ChartSeries> datasets = new()
+    {
+        new ChartSeries() { Name = "Price", Data = Array.Empty<double>() }
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        RealtimeService.OnPriceUpdate += (sym, p) =>
+        {
+            prices[sym] = p;
+
+            labels.Add(DateTime.Now.ToString("HH:mm:ss"));
+            datasets[0].Data = datasets[0].Data.Append((double)p).ToArray();
+
+            InvokeAsync(StateHasChanged);
+        };
+
+        await RealtimeService.ConnectAsync();
+        RealtimeService.SubscribeSymbol(symbol); // mặc định sub AAPL
+    }
+
+    private void Subscribe()
+    {
+        if (!string.IsNullOrWhiteSpace(symbol))
+        {
+            RealtimeService.SubscribeSymbol(symbol);
+        }
+    }
+
+    public void Dispose()
+    {
+        RealtimeService.Disconnect();
+    }
+}

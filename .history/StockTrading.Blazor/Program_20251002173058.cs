@@ -1,0 +1,20 @@
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddRazorPages();
+builder.Services.AddServerSideBlazor();
+
+// HttpClient cho backend API
+builder.Services.AddHttpClient("", client =>
+{
+    client.BaseAddress = new Uri("https://localhost:5235/"); // ✅ đổi sang 5235
+});
+
+var app = builder.Build();
+
+app.UseStaticFiles();
+app.UseRouting();
+
+app.MapBlazorHub();
+app.MapFallbackToPage("/_Host");
+
+app.Run();

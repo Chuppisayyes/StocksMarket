@@ -1,0 +1,55 @@
+﻿@* @page "/"
+@inject HttpClient Http
+
+<h3>Danh sách mã chứng khoán</h3>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Symbol</th>
+            <th>Company</th>
+            <th>Last Price</th>
+            <th>Updated</th>
+           <th>% Change</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (stocks == null)
+        {
+            <tr>
+                <td colspan="4">Loading...</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var s in stocks)
+            {
+                <tr>
+                    <td><a href="/chart?symbol=@s.Symbol">@s.Symbol</a></td>
+                    <td>@s.CompanyName</td>
+                    <td>@s.LastPrice</td>
+                    <td>@s.UpdatedAt</td>
+                   <td>@(s.PercentChange >= 0 ? "+" : "")@s.PercentChange.ToString("0.##")%</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<StockDto>? stocks;
+
+    protected override async Task OnInitializedAsync()
+    {
+        stocks = await Http.GetFromJsonAsync<List<StockDto>>("api/stocks/top5");
+    }
+
+    public class StockDto
+    {
+    public string? Symbol { get; set; }
+    public string? CompanyName { get; set; }
+        public decimal LastPrice { get; set; }
+        public DateTime UpdatedAt { get; set; }
+        public decimal PercentChange { get; set; }
+    }
+} *@

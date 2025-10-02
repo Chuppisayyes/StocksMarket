@@ -1,0 +1,29 @@
+@page "/stocks"
+@inject StockService StockService
+
+<h3>Stock Price</h3>
+
+<input @bind="symbol" placeholder="Nhập mã chứng khoán..." />
+<button @onclick="GetStockData">Lấy dữ liệu</button>
+
+@if (quote != null)
+{
+    <div>
+        <p><b>Mã:</b> @symbol</p>
+        <p><b>Giá hiện tại:</b> @quote.C</p>
+        <p><b>Mở cửa:</b> @quote.O</p>
+        <p><b>Cao nhất:</b> @quote.H</p>
+        <p><b>Thấp nhất:</b> @quote.L</p>
+        <p><b>Đóng cửa trước:</b> @quote.Pc</p>
+    </div>
+}
+
+@code {
+    private string symbol = "AAPL";
+    private StockQuote? quote;
+
+    private async Task GetStockData()
+    {
+        quote = await StockService.GetStockQuoteAsync(symbol);
+    }
+}

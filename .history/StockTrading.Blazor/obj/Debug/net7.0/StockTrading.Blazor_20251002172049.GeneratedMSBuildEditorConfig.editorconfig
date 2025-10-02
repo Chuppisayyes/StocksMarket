@@ -1,0 +1,817 @@
+is_global = true
+build_property.TargetFramework = net7.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = StockTrading.Blazor_20251002172049
+build_property.RootNamespace = StockTrading.Blazor_20251002172049
+build_property.ProjectDir = E:\New folder\.history\StockTrading.Blazor\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 7.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = E:\New folder\.history\StockTrading.Blazor
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 7.0
+build_property.EnableCodeStyleSeverity = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251002172049.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDIxNzIwNDkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251002172227.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDIxNzIyMjcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251002172354.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDIxNzIzNTQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251002172357.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDIxNzIzNTcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251002172457.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDIxNzI0NTcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251002173129.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDIxNzMxMjkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251002182118.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDIxODIxMTgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251002185033.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDIxODUwMzMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251002185037.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDIxODUwMzcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251002185134.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDIxODUxMzQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251002185639.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDIxODU2MzkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251003000446.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDMwMDA0NDYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Chart_20251003012401.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhcnRfMjAyNTEwMDMwMTI0MDEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251002172049.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDIxNzIwNDkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251002172155.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDIxNzIxNTUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251002173110.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDIxNzMxMTAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251002185622.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDIxODU2MjIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251002185628.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDIxODU2MjgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251003000355.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDMwMDAzNTUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251003012351.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDMwMTIzNTEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251003012355.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDMwMTIzNTUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251003012358.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDMwMTIzNTgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251003012416.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDMwMTI0MTYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251003012427.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDMwMTI0MjcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251003012430.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDMwMTI0MzAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251003012437.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDMwMTI0MzcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Index_20251003023150.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXhfMjAyNTEwMDMwMjMxNTAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Profile_20251002172242.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZV8yMDI1MTAwMjE3MjI0Mi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Profile_20251002172247.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZV8yMDI1MTAwMjE3MjI0Ny5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Searching_20251003011110.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VhcmNoaW5nXzIwMjUxMDAzMDExMTEwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Searching_20251003013908.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VhcmNoaW5nXzIwMjUxMDAzMDEzOTA4LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Searching_20251003014225.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VhcmNoaW5nXzIwMjUxMDAzMDE0MjI1LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Searching_20251003014227.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VhcmNoaW5nXzIwMjUxMDAzMDE0MjI3LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Searching_20251003014229.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VhcmNoaW5nXzIwMjUxMDAzMDE0MjI5LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Searching_20251003014233.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VhcmNoaW5nXzIwMjUxMDAzMDE0MjMzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003000428.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAwNDI4LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003001126.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAxMTI2LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003001130.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAxMTMwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003001602.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAxNjAyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003002320.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAyMzIwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003003350.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAzMzUwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003003519.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAzNTE5LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003003528.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAzNTI4LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003003531.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAzNTMxLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003003533.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAzNTMzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003003536.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAzNTM2LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003003538.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAzNTM4LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003003542.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAzNTQyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003003545.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAzNTQ1LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003003552.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAzNTUyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003003955.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDAzOTU1LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003004518.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDA0NTE4LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003004740.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDA0NzQwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003005300.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDA1MzAwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003005313.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDA1MzEzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003005314.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDA1MzE0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003005343.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDA1MzQzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003005513.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDA1NTEzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003005702.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDA1NzAyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003010027.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDEwMDI3LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003010200.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDEwMjAwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003010830.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDEwODMwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stocks_20251003011111.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tzXzIwMjUxMDAzMDExMTExLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stock_20251003000422.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tfMjAyNTEwMDMwMDA0MjIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/Stock_20251003000429.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RvY2tfMjAyNTEwMDMwMDA0MjkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/MainLayout_20251002172049.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXRfMjAyNTEwMDIxNzIwNDkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/MainLayout_20251002172147.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXRfMjAyNTEwMDIxNzIxNDcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/MainLayout_20251003011937.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXRfMjAyNTEwMDMwMTE5MzcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/MainLayout_20251003011941.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXRfMjAyNTEwMDMwMTE5NDEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/MainLayout_20251003011947.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXRfMjAyNTEwMDMwMTE5NDcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/MainLayout_20251003012503.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXRfMjAyNTEwMDMwMTI1MDMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/MainLayout_20251003014446.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXRfMjAyNTEwMDMwMTQ0NDYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/MainLayout_20251003014449.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXRfMjAyNTEwMDMwMTQ0NDkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/MainLayout_20251003014451.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXRfMjAyNTEwMDMwMTQ0NTEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/MainLayout_20251003014458.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXRfMjAyNTEwMDMwMTQ0NTgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/MainLayout_20251003014551.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXRfMjAyNTEwMDMwMTQ1NTEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251002172049.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDIxNzIwNDkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251002172142.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDIxNzIxNDIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003012519.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTI1MTkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003012739.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTI3MzkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003012744.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTI3NDQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003012747.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTI3NDcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003012754.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTI3NTQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003012757.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTI3NTcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003012801.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTI4MDEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013243.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMyNDMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013255.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMyNTUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013256.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMyNTYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013316.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMzMTYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013319.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMzMTkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013324.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMzMjQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013326.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMzMjYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013330.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMzMzAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013335.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMzMzUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013340.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMzNDAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013352.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMzNTIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013354.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMzNTQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013359.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTMzNTkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013454.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM0NTQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013634.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM2MzQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013648.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM2NDgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013655.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM2NTUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013659.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM2NTkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013706.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM3MDYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013713.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM3MTMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013715.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM3MTUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013721.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM3MjEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013727.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM3MjcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013753.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM3NTMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013755.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM3NTUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013802.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM4MDIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013804.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM4MDQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013809.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM4MDkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013812.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM4MTIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013829.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM4MjkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013840.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM4NDAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003013842.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTM4NDIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003014026.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMTQwMjYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021126.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjExMjYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021129.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjExMjkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021131.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjExMzEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021135.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjExMzUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021138.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjExMzgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021141.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjExNDEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021144.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjExNDQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021150.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjExNTAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021158.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjExNTgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021200.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEyMDAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021243.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEyNDMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021245.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEyNDUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021247.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEyNDcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021256.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEyNTYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021301.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEzMDEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021311.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEzMTEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021314.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEzMTQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021315.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEzMTUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021318.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEzMTgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021321.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEzMjEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021323.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEzMjMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021329.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEzMjkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021339.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEzMzkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021341.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEzNDEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021344.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEzNDQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003021347.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjEzNDcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022536.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI1MzYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022611.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI2MTEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022630.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI2MzAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022632.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI2MzIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022722.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI3MjIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022745.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI3NDUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022746.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI3NDYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022835.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI4MzUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022844.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI4NDQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022848.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI4NDgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022851.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI4NTEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022858.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI4NTgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003022859.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjI4NTkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003023020.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjMwMjAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003023754.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjM3NTQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003023812.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjM4MTIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003023815.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjM4MTUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003023820.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjM4MjAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003023824.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjM4MjQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003023828.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjM4MjgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003023830.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjM4MzAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003023906.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjM5MDYucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003023912.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjM5MTIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003023921.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjM5MjEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003024007.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjQwMDcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003024010.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjQwMTAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003024011.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjQwMTEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003024013.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjQwMTMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003024014.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjQwMTQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003024242.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjQyNDIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Shared/NavMenu_20251003024310.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnVfMjAyNTEwMDMwMjQzMTAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/_Imports_20251002172049.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHNfMjAyNTEwMDIxNzIwNDkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/_Imports_20251003002331.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHNfMjAyNTEwMDMwMDIzMzEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251002172049.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDIxNzIwNDkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251002172109.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDIxNzIxMDkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251002172548.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDIxNzI1NDguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251002172557.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDIxNzI1NTcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003002927.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMDI5MjcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003003501.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMDM1MDEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003010515.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMTA1MTUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003010516.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMTA1MTYuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003010806.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMTA4MDYuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003011011.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMTEwMTEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003011039.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMTEwMzkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003011043.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMTEwNDMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003014203.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMTQyMDMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003014314.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMTQzMTQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003014329.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMTQzMjkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003021038.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMjEwMzguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003021052.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMjEwNTIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003021059.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMjEwNTkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003021101.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMjExMDEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003022540.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMjI1NDAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003022542.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMjI1NDIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/New folder/.history/StockTrading.Blazor/Pages/_Host_20251003022612.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3RfMjAyNTEwMDMwMjI2MTIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 

@@ -1,0 +1,57 @@
+@page "/realtime"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+
+<h3>📈 Realtime Stock Prices</h3>
+
+<input @bind="symbol" placeholder="Nhập mã (VD: AAPL, TSLA, MSFT, BINANCE:BTCUSDT)" />
+<button class="btn btn-primary" @onclick="Subscribe">Subscribe</button>
+
+@if (prices.Count > 0)
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Price</th>
+                <th>Thời gian</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in prices)
+        {
+            <tr>
+                <td>@item.Key</td>
+                <td>@item.Value</td>
+                <td>@DateTime.Now.ToString("HH:mm:ss")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private string symbol = "AAPL"; // mặc định
+    private Dictionary<string, decimal> prices = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        RealtimeService.OnPriceUpdate += (sym, p) =>
+        {
+            prices[sym] = p;
+            InvokeAsync(StateHasChanged); // cập nhật UI
+        };
+
+        await RealtimeService.ConnectAsync(symbol);
+    }
+
+    private async Task Subscribe()
+    {
+        await RealtimeService.ConnectAsync(symbol);
+    }
+
+    public void Dispose()
+    {
+        RealtimeService.Disconnect();
+    }
+}

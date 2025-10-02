@@ -1,0 +1,108 @@
+@page "/searching"
+@n
+@using StockTrading.Blazor.Services
+@inject IJSRuntime JS
+@inject FinnhubRealtimeService RealtimeService
+
+<div class="container mt-4">
+    <h3 class="text-center">📈 Realtime Stock Prices</h3>
+
+    <div class="row mb-3">
+        <div class="col-md-6 offset-md-3 d-flex">
+            <input class="form-control me-2" @bind="symbol" placeholder="Nhập mã (VD: AAPL, TSLA)" />
+            <button class="btn btn-primary" @onclick="Subscribe">Subscribe</button>
+        </div>
+    </div>
+
+    @if (currentTrade == null)
+    {
+        <div class="alert alert-info text-center">⏳ Chưa có dữ liệu realtime...</div>
+    }
+    else
+    {
+        <table class="table table-bordered text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Symbol</th>
+                    <th>Price</th>
+                    <th>Thời gian</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@currentTrade.Symbol</td>
+                    <td>@currentTrade.Price</td>
+                    <td>@currentTrade.Time.ToString("HH:mm:ss")</td>
+                </tr>
+            </tbody>
+        </table>
+    }
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <h5 class="text-center">📊 Biểu đồ giá</h5>
+            <canvas id="priceChart" width="100%" height="40"></canvas>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string symbol = "AAPL";
+    private string currentSubscribed = "";
+    private TradeDto? currentTrade;
+    private TradeDto? pendingTrade;
+
+    protected override async Task OnInitializedAsync()
+    {
+        RealtimeService.OnPriceUpdateWithTime += (sym, price, time) =>
+        {
+            if (sym == currentSubscribed)
+            {
+                currentTrade = new TradeDto { Symbol = sym, Price = price, Time = time };
+                pendingTrade = currentTrade;
+                InvokeAsync(StateHasChanged);
+            }
+        };
+
+        await RealtimeService.ConnectAsync();
+        Subscribe(); // mặc định load AAPL
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("initChart"); // tạo chart trống ngay khi load trang
+        }
+
+        if (pendingTrade != null)
+        {
+            await JS.InvokeVoidAsync("updateChart",
+            new[] { pendingTrade.Time.ToString("HH:mm:ss") },
+            new[] { (double)pendingTrade.Price },
+            pendingTrade.Symbol);
+
+            pendingTrade = null;
+        }
+    }
+
+    private async void Subscribe()
+    {
+        if (string.IsNullOrWhiteSpace(symbol)) return;
+
+        await JS.InvokeVoidAsync("resetChart");
+
+        if (!string.IsNullOrEmpty(currentSubscribed))
+            RealtimeService.UnsubscribeSymbol(currentSubscribed);
+
+        currentSubscribed = symbol;
+        RealtimeService.SubscribeSymbol(symbol);
+    }
+
+    private class TradeDto
+    {
+        public string Symbol { get; set; } = "";
+        public decimal Price { get; set; }
+        public DateTime Time { get; set; }
+    }
+}

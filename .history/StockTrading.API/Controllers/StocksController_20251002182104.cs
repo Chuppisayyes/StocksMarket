@@ -1,0 +1,31 @@
+using Microsoft.AspNetCore.Mvc;
+using StockTrading.API.Services;
+
+namespace StockTrading.API.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class StocksController : ControllerBase
+    {
+        private readonly StockService _stockService;
+
+        public StocksController(StockService stockService)
+        {
+            _stockService = stockService;
+        }
+
+        [HttpGet("quote/{symbol}")]
+        public async Task<IActionResult> GetQuote(string symbol)
+        {
+            var data = await _stockService.GetQuoteAsync(symbol);
+            return Ok(data);
+        }
+
+        [HttpGet("candles/{symbol}")]
+        public async Task<IActionResult> GetCandles(string symbol, string resolution, long from, long to)
+        {
+            var data = await _stockService.GetCandlesAsync(symbol, resolution, from, to);
+            return Ok(data);
+        }
+    }
+}
