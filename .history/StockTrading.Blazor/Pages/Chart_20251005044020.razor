@@ -1,0 +1,59 @@
+﻿@page "/chart"
+@using StockTrading.Blazor.Services
+@inject IJSRuntime JS
+@inject FinnhubRealtimeService RealtimeService
+
+<div class="container mt-4 text-center">
+    <h3 class="text-primary fw-bold mb-4">Live Chart View</h3>
+
+    <div class="d-flex justify-content-center mb-4">
+        <input class="form-control w-50" @bind="symbol" placeholder="Enter symbol e.g. BINANCE:BTCUSDT" />
+        <button class="btn btn-success ms-2" @onclick="LoadSymbol">Load</button>
+    </div>
+
+    @if (!string.IsNullOrEmpty(currentSymbol))
+    {
+        <div class="card mx-auto p-3 shadow" style="max-width:900px;">
+            <h4 class="fw-bold">@currentSymbol</h4>
+            <h5 class="@(isUp ? "text-success" : "text-danger")">
+                @price.ToString("F2") <i class="@(isUp ? "bi bi-arrow-up" : "bi bi-arrow-down")"></i>
+            </h5>
+            <div class="chart-container" style="height:300px;">
+                <canvas id="mainChart"></canvas>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private string symbol = "";
+    private string currentSymbol = "";
+    private decimal price, last;
+    private bool isUp, chartReady;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RealtimeService.EnsureConnectedAsync();
+        RealtimeService.TradeReceived += async (sym, p, t) =>
+        {
+            if (sym != currentSymbol) return;
+            isUp = p >= price;
+            last = price;
+            price = p;
+            await JS.InvokeVoidAsync("updateSearchChart", sym, p);
+            StateHasChanged();
+        };
+    }
+
+    private async Task LoadSymbol()
+    {
+        if (string.IsNullOrWhiteSpace(symbol)) return;
+        currentSymbol = symbol.Trim().ToUpper();
+        await RealtimeService.SubscribeSymbolAsync(currentSymbol);
+        if (!chartReady)
+        {
+            chartReady = true;
+            await JS.InvokeVoidAsync("initSearchChart", "mainChart", currentSymbol);
+        }
+    }
+}

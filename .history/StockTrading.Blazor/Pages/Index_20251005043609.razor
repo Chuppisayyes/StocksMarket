@@ -1,0 +1,130 @@
+﻿@page "/"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <img src="https://i.pinimg.com/1200x/94/c3/86/94c386042930397f06d117c58c2bea90.jpg" width="500px" class="img-fluid rounded shadow-lg" alt="Stock Market Banner" />
+        .d
+    </div>
+
+    <h3 class="text-center text-primary mb-4 fw-bold">📊 Top 5 Stocks</h3>
+
+    <div class="row g-3 justify-content-center">
+        @foreach (var stock in TopStocks)
+        {
+            <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                <div class="card text-center shadow-sm p-2 border-0 rounded-3 h-100">
+                    <h6 class="fw-bold text-secondary">@stock</h6>
+                    <h5 class="@(PriceUp(stock) ? "text-success" : "text-danger") fw-bold">
+                        @GetPrice(stock).ToString("F2")
+                        <i class="@(PriceUp(stock) ? "bi bi-arrow-up" : "bi bi-arrow-down")"></i>
+                    </h5>
+                    <div class="chart-container mx-auto">
+                        <canvas id="chart_@stock"></canvas>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <h3 class="text-center text-primary mt-5 mb-4 fw-bold">💰 Top 5 Cryptos</h3>
+
+    <div class="row g-3 justify-content-center">
+        @foreach (var crypto in TopCryptos)
+        {
+            <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                <div class="card text-center shadow-sm p-2 border-0 rounded-3 h-100">
+                    <h6 class="fw-bold text-secondary">@crypto.Replace("BINANCE:", "")</h6>
+                    <h5 class="@(PriceUp(crypto) ? "text-success" : "text-danger") fw-bold">
+                        @GetPrice(crypto).ToString("F2")
+                        <i class="@(PriceUp(crypto) ? "bi bi-arrow-up" : "bi bi-arrow-down")"></i>
+                    </h5>
+                    <div class="chart-container mx-auto">
+                        <canvas id="chart_@crypto"></canvas>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="mt-5">
+        <h4 class="text-center fw-bold mb-3">📰 Latest Market News</h4>
+        <ul class="list-group shadow-sm">
+            <li class="list-group-item">S&P 500 hits record high as tech leads rally.</li>
+            <li class="list-group-item">Investors eye Fed meeting for rate hints.</li>
+            <li class="list-group-item">Oil prices surge amid Middle East tensions.</li>
+            <li class="list-group-item">Tesla reports record quarterly deliveries.</li>
+        </ul>
+    </div>
+</div>
+
+<style>
+    .chart-container {
+        width: 100%;
+        height: 120px; /* Biểu đồ nhỏ gọn */
+        position: relative;
+    }
+    .card {
+        background-color: #F2EFE7;
+        transition: transform 0.2s ease-in-out;
+    }
+    .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+</style>
+
+@code {
+    private readonly string[] TopStocks = { "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA" };
+    private readonly string[] TopCryptos = { "BINANCE:BTCUSDT", "BINANCE:ETHUSDT", "BINANCE:BNBUSDT", "BINANCE:SOLUSDT", "BINANCE:DOGEUSDT" };
+    private readonly Dictionary<string, decimal> lastPrice = new();
+    private readonly Dictionary<string, decimal> prevPrice = new();
+    private bool initialized = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RealtimeService.EnsureConnectedAsync();
+
+        foreach (var symbol in TopStocks.Concat(TopCryptos))
+            await RealtimeService.SubscribeSymbolAsync(symbol);
+
+        RealtimeService.TradeReceived += async (symbol, price, time) =>
+        {
+            if (symbol == null) return;
+            prevPrice[symbol] = lastPrice.ContainsKey(symbol) ? lastPrice[symbol] : price;
+            lastPrice[symbol] = price;
+
+            await InvokeAsync(async () =>
+            {
+                await UpdateChartAsync(symbol, price);
+                StateHasChanged();
+            });
+        };
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !initialized)
+        {
+            initialized = true;
+            await JS.InvokeVoidAsync("initAllCharts", (object)TopStocks.Concat(TopCryptos).ToArray());
+        }
+    }
+
+    private decimal GetPrice(string symbol) => lastPrice.ContainsKey(symbol) ? lastPrice[symbol] : 0;
+    private bool PriceUp(string symbol) => !prevPrice.ContainsKey(symbol) || lastPrice[symbol] >= prevPrice[symbol];
+
+    private async Task UpdateChartAsync(string symbol, decimal price)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("updateChart", symbol, price);
+        }
+        catch (JSDisconnectedException)
+        {
+            Console.WriteLine($"⚠️ Skipped JS update for {symbol}, circuit disconnected");
+        }
+    }
+}

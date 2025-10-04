@@ -1,0 +1,75 @@
+@page "/markets"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+
+<div class="container mt-4">
+    <h3 class="fw-bold text-center text-primary mb-4">Global Markets Overview</h3>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card p-3 shadow-sm">
+                <h5 class="text-success fw-bold mb-3">Top Performing Stocks</h5>
+                <table class="table table-striped text-center">
+                    <thead class="table-success">
+                        <tr><th>Symbol</th><th>Price</th><th>Change</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var s in StockList)
+                        {
+                            <tr>
+                                <td>@s.Symbol</td>
+                                <td>@s.Price.ToString("F2")</td>
+                                <td class="@(s.Change >= 0 ? "text-success" : "text-danger")">
+                                    @($"{s.Change:+0.00;-0.00}%")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 shadow-sm">
+                <h5 class="text-warning fw-bold mb-3">Top Cryptocurrencies</h5>
+                <table class="table table-striped text-center">
+                    <thead class="table-warning">
+                        <tr><th>Symbol</th><th>Price</th><th>Change</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in CryptoList)
+                        {
+                            <tr>
+                                <td>@c.Symbol</td>
+                                <td>@c.Price.ToString("F2")</td>
+                                <td class="@(c.Change >= 0 ? "text-success" : "text-danger")">
+                                    @($"{c.Change:+0.00;-0.00}%")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<MarketData> StockList = new()
+    {
+        new("AAPL", 231.12m, 1.25m),
+        new("MSFT", 380.45m, 0.78m),
+        new("TSLA", 218.56m, -0.56m),
+        new("GOOGL", 145.12m, 0.92m)
+    };
+
+    private List<MarketData> CryptoList = new()
+    {
+        new("BTCUSDT", 122450.50m, 2.35m),
+        new("ETHUSDT", 4478.10m, 1.18m),
+        new("BNBUSDT", 1148.22m, -0.28m),
+        new("DOGEUSDT", 0.249m, 1.72m)
+    };
+
+    record MarketData(string Symbol, decimal Price, decimal Change);
+}

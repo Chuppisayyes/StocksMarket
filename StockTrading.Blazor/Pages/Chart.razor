@@ -1,91 +1,59 @@
-﻿@* @page "/chart"
-@inject HttpClient Http
+﻿@page "/chart"
+@using StockTrading.Blazor.Services
 @inject IJSRuntime JS
+@inject FinnhubRealtimeService RealtimeService
 
-<h3>Biểu đồ chứng khoán (Finnhub)</h3>
+<div class="container mt-4 text-center">
+    <h3 class="text-primary fw-bold mb-4">Live Chart View</h3>
 
-<div class="row mb-3">
-    <div class="col-md-4">
-        <label>Chọn mã:</label>
-        <!-- chỉ dùng @bind và gọi LoadChart qua @bind:after -->
-        <select class="form-select" @bind="selectedSymbol" @bind:after="LoadChart">
-            @foreach (var s in symbols)
-            {
-                <option value="@s">@s</option>
-            }
-        </select>
+    <div class="d-flex justify-content-center mb-4">
+        <input class="form-control w-50" @bind="symbol" placeholder="Enter symbol e.g. BINANCE:BTCUSDT" />
+        <button class="btn btn-success ms-2" @onclick="LoadSymbol">Load</button>
     </div>
-    <div class="col-md-8">
-        <label>Khung thời gian:</label>
-        <div class="btn-group">
-            @foreach (var tf in timeframes.Keys)
-            {
-                <button class="btn btn-outline-primary @(selectedTimeframe == tf ? "active" : "")"
-                        @onclick="() => ChangeTimeframe(tf)">
-                    @tf
-                </button>
-            }
+
+    @if (!string.IsNullOrEmpty(currentSymbol))
+    {
+        <div class="card mx-auto p-3 shadow" style="max-width:900px;">
+            <h4 class="fw-bold">@currentSymbol</h4>
+            <h5 class="@(isUp ? "text-success" : "text-danger")">
+                @price.ToString("F2") <i class="@(isUp ? "bi bi-arrow-up" : "bi bi-arrow-down")"></i>
+            </h5>
+            <div class="chart-container" style="height:300px;">
+                <canvas id="mainChart"></canvas>
+            </div>
         </div>
-    </div>
+    }
 </div>
 
-<canvas id="stockChart" width="900" height="400"></canvas>
-
 @code {
-    private string selectedSymbol = "AAPL";
-    private string selectedTimeframe = "1d";
-
-    private Dictionary<string, string> timeframes = new()
-    {
-        {"1m","1"},
-        {"15m","15"},
-        {"30m","30"},
-        {"1h","60"},
-        {"4h","240"},
-        {"1d","D"},
-        {"1w","W"},
-        {"1mth","M"}
-    };
-
-    private List<string> symbols = new() { "AAPL", "MSFT", "TSLA", "AMZN", "GOOG" };
-
-    private async Task LoadChart()
-    {
-        long to = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-        long from = to - 60 * 60 * 24 * 30; // 30 ngày gần nhất
-
-        var url = $"http://localhost:5235/api/stocks/candles/{selectedSymbol}?resolution={timeframes[selectedTimeframe]}&from={from}&to={to}";
-        var data = await Http.GetFromJsonAsync<CandleResponse>(url);
-
-        if (data != null && data.s == "ok" && data.t.Any())
-        {
-            var labels = data.t
-                .Select(ts => DateTimeOffset.FromUnixTimeSeconds(ts).ToString("MM-dd HH:mm"))
-                .ToList();
-
-            await JS.InvokeVoidAsync("stockChartInterop.renderChart",
-                "stockChart",
-                labels,
-                data.c,
-                $"{selectedSymbol} - {selectedTimeframe}");
-        }
-    }
-
-    private async Task ChangeTimeframe(string tf)
-    {
-        selectedTimeframe = tf;
-        await LoadChart();
-    }
+    private string symbol = "";
+    private string currentSymbol = "";
+    private decimal price, last;
+    private bool isUp, chartReady;
 
     protected override async Task OnInitializedAsync()
     {
-        await LoadChart();
+        await RealtimeService.EnsureConnectedAsync();
+        RealtimeService.TradeReceived += async (sym, p, t) =>
+        {
+            if (sym != currentSymbol) return;
+            isUp = p >= price;
+            last = price;
+            price = p;
+            await JS.InvokeVoidAsync("updateSearchChart", sym, p);
+            StateHasChanged();
+        };
     }
 
-    public class CandleResponse
+    private async Task LoadSymbol()
     {
-        public List<long> t { get; set; } = new();
-        public List<decimal> c { get; set; } = new();
-        public string s { get; set; } = "";
+        if (string.IsNullOrWhiteSpace(symbol)) return;
+        currentSymbol = symbol.Trim().ToUpper();
+        await RealtimeService.SubscribeSymbolAsync(currentSymbol);
+        if (!chartReady)
+        {
+            chartReady = true;
+            await JS.InvokeVoidAsync("initSearchChart", "mainChart", currentSymbol);
+        }
     }
-} *@
+}

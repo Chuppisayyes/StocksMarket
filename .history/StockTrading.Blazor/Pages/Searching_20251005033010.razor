@@ -1,0 +1,73 @@
+@page "/searching"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary mb-3">🔍 Search Stock Symbol</h2>
+        <p class="text-muted">Enter any stock or crypto symbol to view its realtime price & mini chart.</p>
+    </div>
+
+    <div class="d-flex justify-content-center mb-4">
+        <input class="form-control w-50 me-2 border-primary shadow-sm"
+               placeholder="Ex: AAPL, TSLA, BTC-USD"
+               @bind="symbol"
+               @bind:event="oninput" />
+        <button class="btn btn-primary px-4 shadow-sm" @onclick="SearchSymbol">Search</button>
+    </div>
+
+    @if (currentSymbol != null)
+    {
+        <div class="card shadow-sm border-0 p-4 text-center mx-auto" style="max-width: 550px;">
+            <h4 class="fw-bold">@currentSymbol</h4>
+            <p class="@priceColor fs-4 mb-2">
+                @currentPrice.ToString("0.00")
+                <i class="@icon"></i>
+            </p>
+            <canvas id="chart-@currentSymbol" height="120"></canvas>
+        </div>
+    }
+</div>
+
+@code {
+    private string? symbol;
+    private string? currentSymbol;
+    private decimal currentPrice;
+    private decimal lastPrice;
+    private string priceColor = "text-secondary";
+    private string icon = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RealtimeService.ConnectAsync();
+
+        RealtimeService.OnPriceUpdateWithTime += async (s, p, t) =>
+        {
+            if (s == currentSymbol)
+            {
+                await InvokeAsync(async () =>
+                {
+                    lastPrice = currentPrice;
+                    currentPrice = p;
+                    priceColor = p >= lastPrice ? "text-success" : "text-danger";
+                    icon = p >= lastPrice ? "bi bi-arrow-up" : "bi bi-arrow-down";
+                    await JS.InvokeVoidAsync("updateChartData", s, p);
+                    StateHasChanged();
+                });
+            }
+        };
+    }
+
+    private async Task SearchSymbol()
+    {
+        if (string.IsNullOrWhiteSpace(symbol)) return;
+
+        if (currentSymbol != null)
+            await JS.InvokeVoidAsync("destroyChart", currentSymbol);
+
+        currentSymbol = symbol.ToUpper();
+        await JS.InvokeVoidAsync("initChart", currentSymbol);
+        RealtimeService.SubscribeSymbol(currentSymbol);
+    }
+}

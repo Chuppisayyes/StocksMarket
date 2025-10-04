@@ -1,0 +1,66 @@
+﻿@page "/"
+
+<div class="container py-5">
+    <!-- Banner -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-4 fw-bold text-primary">SMD Stock Market</h1>
+            <p class="lead">Realtime market data, charts, and portfolio management for modern investors.</p>
+            <a href="/register" class="btn btn-success btn-lg mt-2">Get Started</a>
+        </div>
+        <div class="col-md-4 text-center">
+            <img src="/Images/StockLogo.png" alt="Stock Logo" class="img-fluid" style="max-height:120px;">
+        </div>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-arrow-up text-success fa-2x mb-2"></i>
+                    <h5 class="card-title">Top Gainers</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><b>AAPL</b> <span class="text-success">+2.1%</span></li>
+                        <li><b>TSLA</b> <span class="text-success">+1.8%</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-arrow-down text-danger fa-2x mb-2"></i>
+                    <h5 class="card-title">Top Losers</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><b>MSFT</b> <span class="text-danger">-1.3%</span></li>
+                        <li><b>AMZN</b> <span class="text-danger">-0.9%</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-fire text-warning fa-2x mb-2"></i>
+                    <h5 class="card-title">Most Active</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><b>GOOG</b> <span class="text-primary">1.2M</span></li>
+                        <li><b>NVDA</b> <span class="text-primary">950K</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Overview Chart -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <i class="fas fa-chart-line"></i> Market Overview
+        </div>
+        <div class="card-body">
+            <canvas id="marketChart" height="120"></canvas>
+            <!-- ChartJS integration here -->
+        </div>
+    </div>
+</div>

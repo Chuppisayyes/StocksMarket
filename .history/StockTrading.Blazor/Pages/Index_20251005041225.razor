@@ -1,0 +1,108 @@
+﻿@page "/"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <img src="/Images/banner_stocks.jpg" class="img-fluid rounded shadow-lg" alt="Stock Market Banner" />
+    </div>
+
+    <h3 class="text-center text-primary mb-4 fw-bold">Top 5 Stocks</h3>
+
+    <div class="row g-3 justify-content-center">
+        @foreach (var stock in TopStocks)
+        {
+            <div class="col-md-2 col-6">
+                <div class="card text-center shadow-sm p-2">
+                    <h6 class="fw-bold">@stock</h6>
+                    <h5 class="@(PriceUp(stock) ? "text-success" : "text-danger")">
+                        @GetPrice(stock).ToString("F2")
+                        <i class="@(PriceUp(stock) ? "bi bi-arrow-up" : "bi bi-arrow-down")"></i>
+                    </h5>
+                    <canvas id="chart_@stock"></canvas>
+                </div>
+            </div>
+        }
+    </div>
+
+    <h3 class="text-center text-primary mt-5 mb-4 fw-bold">Top 5 Cryptos</h3>
+    <div class="row g-3 justify-content-center">
+        @foreach (var crypto in TopCryptos)
+        {
+            <div class="col-md-2 col-6">
+                <div class="card text-center shadow-sm p-2">
+                    <h6 class="fw-bold">@crypto</h6>
+                    <h5 class="@(PriceUp(crypto) ? "text-success" : "text-danger")">
+                        @GetPrice(crypto).ToString("F2")
+                        <i class="@(PriceUp(crypto) ? "bi bi-arrow-up" : "bi bi-arrow-down")"></i>
+                    </h5>
+                    <canvas id="chart_@stock" style="height:150px; width:100%;"></canvas>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="mt-5">
+        <h4 class="text-center fw-bold">📢 Latest Market News</h4>
+        <ul class="list-group mt-3">
+            <li class="list-group-item">S&P 500 hits record high as tech leads rally.</li>
+            <li class="list-group-item">Investors eye Fed meeting for rate hints.</li>
+            <li class="list-group-item">Oil prices surge amid Middle East tensions.</li>
+            <li class="list-group-item">Tesla reports record quarterly deliveries.</li>
+        </ul>
+    </div>
+</div>
+
+@code {
+    private readonly string[] TopStocks = { "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA" };
+    private readonly string[] TopCryptos = { "BINANCE:BTCUSDT", "BINANCE:ETHUSDT", "BINANCE:BNBUSDT", "BINANCE:SOLUSDT",
+"BINANCE:DOGEUSDT" };
+    private readonly Dictionary<string, decimal> lastPrice = new();
+    private readonly Dictionary<string, decimal> prevPrice = new();
+    private bool initialized = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RealtimeService.EnsureConnectedAsync();
+        foreach (var symbol in TopStocks.Concat(TopCryptos))
+            await RealtimeService.SubscribeSymbolAsync(symbol);
+
+        RealtimeService.TradeReceived += async (symbol, price, time) =>
+        {
+            if (symbol == null) return;
+            prevPrice[symbol] = lastPrice.ContainsKey(symbol) ? lastPrice[symbol] : price;
+            lastPrice[symbol] = price;
+
+            await InvokeAsync(async () =>
+    {
+            await UpdateChartAsync(symbol, price);
+            StateHasChanged();
+        });
+        };
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !initialized)
+        {
+            initialized = true;
+            await JS.InvokeVoidAsync("initAllCharts", (object)TopStocks.Concat(TopCryptos).ToArray());
+        }
+    }
+
+    private decimal GetPrice(string symbol) => lastPrice.ContainsKey(symbol) ? lastPrice[symbol] : 0;
+    private bool PriceUp(string symbol) => !prevPrice.ContainsKey(symbol) || lastPrice[symbol] >= prevPrice[symbol];
+
+    private async Task UpdateChartAsync(string symbol, decimal price)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("updateChart", symbol, price);
+        }
+        catch (JSDisconnectedException)
+        {
+            Console.WriteLine($"⚠️ Skipped JS update for {symbol}, circuit disconnected");
+        }
+    }
+}

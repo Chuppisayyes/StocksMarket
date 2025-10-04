@@ -1,0 +1,137 @@
+﻿@page "/"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<h2 class="text-center my-3 fw-bold text-primary">🏦 Stock Market Dashboard</h2>
+
+<!-- Banner -->
+<div class="banner-container mb-4">
+    <img src="/Images/banner-stocks.jpg" alt="Stock Banner" class="banner-img w-100 rounded shadow" />
+</div>
+
+<!-- Top 5 Stocks -->
+<h4 class="mt-4 mb-3 fw-bold">Top 5 Stock Symbols</h4>
+<div class="row row-cols-1 row-cols-md-5 g-3">
+    @foreach (var stock in TopStocks)
+    {
+        <div class="col">
+            <div class="card shadow-sm p-3 text-center border-0">
+                <h5 class="fw-bold">@stock.Symbol</h5>
+                <p class="@GetPriceColor(stock.Price, stock.LastPrice)">
+                    @stock.Price.ToString("0.00")
+                    <i class="@GetPriceIcon(stock.Price, stock.LastPrice)"></i>
+                </p>
+                <canvas id="chart-@stock.Symbol" height="80"></canvas>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Top 5 Crypto -->
+<h4 class="mt-5 mb-3 fw-bold">Top 5 Crypto</h4>
+<div class="row row-cols-1 row-cols-md-5 g-3">
+    @foreach (var crypto in TopCrypto)
+    {
+        <div class="col">
+            <div class="card shadow-sm p-3 text-center border-0">
+                <h5 class="fw-bold">@crypto.Symbol</h5>
+                <p class="@GetPriceColor(crypto.Price, crypto.LastPrice)">
+                    @crypto.Price.ToString("0.00")
+                    <i class="@GetPriceIcon(crypto.Price, crypto.LastPrice)"></i>
+                </p>
+                <canvas id="chart-@crypto.Symbol" height="80"></canvas>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- News -->
+<div class="mt-5">
+    <h4 class="fw-bold mb-3">📰 Latest Financial News</h4>
+    <ul class="list-group">
+        @foreach (var news in NewsList)
+        {
+            <li class="list-group-item">
+                <a href="@news.Url" target="_blank">@news.Title</a>
+            </li>
+        }
+    </ul>
+</div>
+
+@code {
+    private bool _initialized = false;
+
+    private List<(string Symbol, decimal Price, decimal LastPrice)> TopStocks = new()
+    {
+        ("AAPL", 0, 0), ("MSFT", 0, 0), ("GOOGL", 0, 0), ("AMZN", 0, 0), ("TSLA", 0, 0)
+    };
+    private List<(string Symbol, decimal Price, decimal LastPrice)> TopCrypto = new()
+    {
+        ("BTC-USD", 0, 0), ("ETH-USD", 0, 0), ("BNB-USD", 0, 0), ("SOL-USD", 0, 0), ("DOGE-USD", 0, 0)
+    };
+    private List<(string Title, string Url)> NewsList = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RealtimeService.ConnectAsync();
+
+        RealtimeService.OnPriceUpdateWithTime += async (symbol, price, time) =>
+        {
+            await InvokeAsync(async () =>
+            {
+                UpdateSymbol(symbol, price);
+                await JS.InvokeVoidAsync("updateChartData", symbol, price);
+                StateHasChanged();
+            });
+        };
+
+        NewsList = await LoadNewsAsync();
+        await Task.CompletedTask; // tránh warning CS1998
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !_initialized)
+        {
+            _initialized = true;
+
+            // Khởi tạo chart sau khi DOM render
+            foreach (var s in TopStocks.Concat(TopCrypto))
+            {
+                await JS.InvokeVoidAsync("initChart", s.Symbol);
+                RealtimeService.SubscribeSymbol(s.Symbol);
+            }
+        }
+    }
+
+    private void UpdateSymbol(string symbol, decimal newPrice)
+    {
+        for (int i = 0; i < TopStocks.Count; i++)
+        {
+            if (TopStocks[i].Symbol == symbol)
+                TopStocks[i] = (symbol, newPrice, TopStocks[i].Price);
+        }
+        for (int i = 0; i < TopCrypto.Count; i++)
+        {
+            if (TopCrypto[i].Symbol == symbol)
+                TopCrypto[i] = (symbol, newPrice, TopCrypto[i].Price);
+        }
+    }
+
+    private static string GetPriceColor(decimal newP, decimal oldP) =>
+        newP >= oldP ? "text-success" : "text-danger";
+
+    private static string GetPriceIcon(decimal newP, decimal oldP) =>
+        newP >= oldP ? "bi bi-arrow-up" : "bi bi-arrow-down";
+
+    private async Task<List<(string Title, string Url)>> LoadNewsAsync()
+    {
+        return new()
+        {
+            ("Fed signals potential rate cuts in 2025", "https://finance.yahoo.com/news/..."),
+            ("Tech stocks rally amid AI optimism", "https://www.marketwatch.com/..."),
+            ("Oil prices hit 3-month low", "https://www.cnbc.com/..."),
+        };
+    }
+}

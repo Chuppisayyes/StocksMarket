@@ -1,0 +1,83 @@
+@page "/searching"
+@inject IJSRuntime JS
+@inject FinnhubRealtimeService RealtimeService
+
+<h3 class="text-center mt-3 fw-bold text-primary">🔍 Search Stock/Crypto Realtime</h3>
+
+<div class="container mt-4">
+    <div class="row mb-3 justify-content-center">
+        <div class="col-md-6 d-flex">
+            <input class="form-control me-2" @bind="symbol" placeholder="Enter symbol (AAPL, BTC, BNB...)" />
+            <button class="btn btn-success" @onclick="SearchSymbol">Search</button>
+        </div>
+    </div>
+
+    @if (string.IsNullOrEmpty(currentSymbol))
+    {
+        <div class="alert alert-info text-center">Please enter a symbol to see realtime chart.</div>
+    }
+    else
+    {
+        <div class="card shadow-sm p-3">
+            <h5 class="fw-bold">@currentSymbol</h5>
+            <p class="fs-5">
+                Price:
+                <span class="@priceClass">@priceDisplay</span>
+            </p>
+            <canvas id="chart-@SafeSymbolId" height="100"></canvas>
+        </div>
+    }
+</div>
+
+@code {
+    private string symbol = string.Empty;
+    private string currentSymbol = string.Empty;
+    private decimal lastPrice;
+    private string priceClass = "text-secondary";
+    private string priceDisplay = "--";
+    private string SafeSymbolId => currentSymbol.Replace(":", "_").Replace("-", "_");
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RealtimeService.ConnectAsync();
+        RealtimeService.OnTradeReceived += async (sym, price, time) =>
+        {
+            if (sym == currentSymbol)
+            {
+                lastPrice = price;
+                priceDisplay = $"{price:F2} USD";
+                priceClass = price >= lastPrice ? "text-success fw-bold" : "text-danger fw-bold";
+                await JS.InvokeVoidAsync("updateChartData", sym, price);
+                StateHasChanged();
+            }
+        };
+    }
+
+    private async Task SearchSymbol()
+    {
+        if (string.IsNullOrWhiteSpace(symbol)) return;
+
+        currentSymbol = NormalizeSymbol(symbol);
+        await JS.InvokeVoidAsync("destroyChart", currentSymbol);
+        await JS.InvokeVoidAsync("initChart", currentSymbol);
+
+        RealtimeService.SubscribeSymbol(currentSymbol);
+        priceDisplay = "Loading...";
+        StateHasChanged();
+    }
+
+    private string NormalizeSymbol(string input)
+    {
+        input = input.Trim().ToUpper();
+        if (input.Contains("-")) return input;
+        if (input.All(char.IsLetter))
+        {
+            return input switch
+            {
+                "BTC" or "ETH" or "BNB" or "SOL" or "DOGE" => $"BINANCE:{input}USDT",
+                _ => input
+            };
+        }
+        return input;
+    }
+}

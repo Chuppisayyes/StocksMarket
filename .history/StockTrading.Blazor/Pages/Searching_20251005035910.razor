@@ -1,0 +1,85 @@
+@page "/searching"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<div class="container mt-5">
+    <h3 class="text-center mb-4 text-primary fw-bold">
+        🔍 Search Stock / Crypto
+    </h3>
+
+    <div class="input-group mb-4 w-75 mx-auto">
+        <input class="form-control" placeholder="Enter symbol (e.g., AAPL, BINANCE:BTCUSDT)"
+               @bind="symbol" @bind:event="oninput" />
+        <button class="btn btn-success fw-bold" @onclick="SearchSymbol">Search</button>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(currentSymbol))
+    {
+        <div class="card text-center shadow-sm p-4 mx-auto" style="max-width: 600px;">
+            <h5 class="fw-bold">@currentSymbol</h5>
+            <h4 class="@(PriceUp ? "text-success" : "text-danger")">
+                @currentPrice.ToString("F2")
+                <i class="@(PriceUp ? "bi bi-arrow-up" : "bi bi-arrow-down")"></i>
+            </h4>
+            <canvas id="chart_@currentSymbol"></canvas>
+        </div>
+    }
+</div>
+
+@code {
+    private string symbol = string.Empty;
+    private string currentSymbol = string.Empty;
+    private decimal currentPrice = 0;
+    private decimal lastPrice = 0;
+    private bool PriceUp => currentPrice >= lastPrice;
+    private bool chartInitialized = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Reconnect service (nếu đã connect rồi thì bỏ qua)
+        await RealtimeService.ConnectAsync();
+
+        RealtimeService.TradeReceived += async (sym, price, time) =>
+        {
+            if (sym == currentSymbol)
+            {
+                lastPrice = currentPrice;
+                currentPrice = price;
+
+                await InvokeAsync(async () =>
+                {
+                    await UpdateChartAsync(sym, price);
+                    StateHasChanged();
+                });
+            }
+        };
+    }
+
+    private async Task SearchSymbol()
+    {
+        if (string.IsNullOrWhiteSpace(symbol)) return;
+
+        currentSymbol = symbol.Trim().ToUpper();
+        chartInitialized = false;
+        await RealtimeService.SubscribeSymbolAsync(currentSymbol);
+
+        await InvokeAsync(StateHasChanged);
+        await JS.InvokeVoidAsync("initChart", currentSymbol);
+        chartInitialized = true;
+    }
+
+    private async Task UpdateChartAsync(string sym, decimal price)
+    {
+        if (!chartInitialized) return;
+
+        try
+        {
+            await JS.InvokeVoidAsync("updateChart", sym, price);
+        }
+        catch (JSDisconnectedException)
+        {
+            Console.WriteLine($"⚠️ JS disconnected during chart update: {sym}");
+        }
+    }
+}

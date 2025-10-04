@@ -1,0 +1,161 @@
+﻿@page "/"
+
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+@inject HttpClient Http
+
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-4 fw-bold text-primary">SMD Stock Market</h1>
+            <p class="lead">Realtime prices for top 5 stocks. Updated live!</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <img src="/Images/StockLogo.png" alt="Stock Logo" class="img-fluid" style="max-height:120px;">
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <i class="fas fa-chart-line"></i> Realtime Price Chart
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <select class="form-select" @bind="selectedSymbol">
+                        @foreach (var s in topStocks)
+                        {
+                            <option value="@s.Symbol">@s.Symbol</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <canvas id="marketChart" height="120"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            <i class="fas fa-list"></i> Top 5 Stocks
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Price</th>
+                        <th>Change</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in topStocks)
+                    {
+                        <tr>
+                            <td><b>@s.Symbol</b></td>
+                            <td>@(s.Price > 0 ? s.Price.ToString("C") : "Đang chờ")</td>
+                            <td class="@(s.Change >= 0 ? "text-success" : "text-danger")">@(s.Price > 0 ? ((s.Change >= 0 ? "+" : "") + s.Change.ToString("0.##") + "%") : "")</td>
+                            <td>@(s.Price > 0 ? s.Time.ToString("HH:mm:ss") : "Đang chờ")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<StockRealtimeDto> topStocks = new()
+    {
+        new StockRealtimeDto { Symbol = "AAPL" },
+        new StockRealtimeDto { Symbol = "MSFT" },
+        new StockRealtimeDto { Symbol = "TSLA" },
+        new StockRealtimeDto { Symbol = "AMZN" },
+        new StockRealtimeDto { Symbol = "GOOG" }
+    };
+
+
+    private string selectedSymbol = "AAPL";
+    private bool isLoading = true;
+    private bool chartShouldUpdate = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Lấy giá mặc định từ Finnhub REST API
+        var tasks = topStocks.Select(async s =>
+        {
+            try
+            {
+                var quote = await Http.GetFromJsonAsync<StockQuoteDto>($"https://finnhub.io/api/v1/quote?symbol={s.Symbol}&token=YOUR_API_KEY");
+                if (quote != null && quote.c > 0)
+                {
+                    s.Price = quote.c;
+                    s.Time = DateTime.Now;
+                }
+            }
+            catch { }
+        });
+        await Task.WhenAll(tasks);
+        isLoading = false;
+
+        RealtimeService.OnPriceUpdateWithTime += OnPriceUpdate;
+        await RealtimeService.ConnectAsync();
+        foreach (var s in topStocks)
+        {
+            RealtimeService.SubscribeSymbol(s.Symbol);
+        }
+    }
+
+    private void OnPriceUpdate(string symbol, decimal price, DateTime time)
+    {
+        var stock = topStocks.FirstOrDefault(x => x.Symbol == symbol);
+        if (stock != null)
+        {
+            stock.Change = stock.Price == 0 ? 0 : ((price - stock.Price) / stock.Price) * 100;
+            stock.Price = price;
+            stock.Time = time;
+            if (symbol == selectedSymbol)
+            {
+                chartShouldUpdate = true;
+            }
+            InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void OnSymbolChanged(ChangeEventArgs e)
+    {
+        selectedSymbol = e.Value?.ToString() ?? "AAPL";
+        chartShouldUpdate = true;
+        InvokeAsync(StateHasChanged);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender || chartShouldUpdate)
+        {
+            var stock = topStocks.FirstOrDefault(x => x.Symbol == selectedSymbol);
+            var labels = new List<string> { stock?.Price > 0 ? stock?.Time.ToString("HH:mm:ss") ?? "" : "Đang chờ" };
+            var prices = new List<decimal> { stock?.Price ?? 0 };
+            await JS.InvokeVoidAsync("updateChart", labels, prices, selectedSymbol);
+            chartShouldUpdate = false;
+        }
+    }
+
+    public class StockQuoteDto
+    {
+        public decimal c { get; set; } // Current price
+        public decimal h { get; set; }
+        public decimal l { get; set; }
+        public decimal o { get; set; }
+        public decimal pc { get; set; }
+    }
+
+    public class StockRealtimeDto
+    {
+        public string Symbol { get; set; } = "";
+        public decimal Price { get; set; }
+        public decimal Change { get; set; }
+        public DateTime Time { get; set; } = DateTime.Now;
+    }
+}

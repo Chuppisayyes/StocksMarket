@@ -1,0 +1,94 @@
+@page "/searching"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<div class="container py-4">
+    <div class="d-flex justify-content-center align-items-center mb-4">
+        <input class="form-control form-control-lg me-2 shadow-sm rounded-pill" style="max-width: 600px"
+               placeholder="🔍 Search Stock / Crypto" @bind="symbol" />
+        <button class="btn btn-success px-4 rounded-pill" @onclick="SearchSymbol">Search</button>
+    </div>
+
+    @if (!string.IsNullOrEmpty(currentSymbol))
+    {
+        <div class="card mx-auto shadow-lg border-0 p-4" style="max-width: 700px; background-color: #F9F9F7;">
+            <h4 class="text-center fw-bold mb-3">@currentSymbol</h4>
+
+            <h5 class="text-center mb-3 @(isUp ? "text-success" : "text-danger")">
+                @price.ToString("F2")
+                <i class="bi @(isUp ? "bi-arrow-up" : "bi-arrow-down")"></i>
+            </h5>
+
+            <div class="chart-wrapper mx-auto" style="width: 100%; max-width: 600px; height: 280px;">
+                <canvas id="searchChart"></canvas>
+            </div>
+
+            <p class="text-center mt-3 text-secondary small">Updated: @lastUpdated.ToString("HH:mm:ss")</p>
+        </div>
+    }
+</div>
+
+@code {
+    private string symbol = string.Empty;
+    private string currentSymbol = string.Empty;
+    private decimal price;
+    private decimal prevPrice;
+    private bool isUp;
+    private DateTime lastUpdated;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Subscribe realtime callback
+        RealtimeService.TradeReceived += async (sym, newPrice, time) =>
+        {
+            if (string.Equals(sym, currentSymbol, StringComparison.OrdinalIgnoreCase))
+            {
+                prevPrice = price;
+                price = newPrice;
+                isUp = price >= prevPrice;
+                lastUpdated = DateTime.Now;
+
+                await InvokeAsync(async () =>
+                {
+                    await UpdateChartAsync(price);
+                    StateHasChanged();
+                });
+            }
+        };
+    }
+
+    private async Task SearchSymbol()
+    {
+        if (string.IsNullOrWhiteSpace(symbol)) return;
+
+        currentSymbol = symbol.Trim().ToUpper();
+        price = 0;
+        prevPrice = 0;
+        isUp = true;
+        lastUpdated = DateTime.Now;
+
+        // Reconnect if needed
+        await RealtimeService.EnsureConnectedAsync();
+
+        // Unsubscribe all & subscribe new
+        await RealtimeService.UnsubscribeAllAsync();
+        await RealtimeService.SubscribeSymbolAsync(currentSymbol);
+
+        // Init chart for this symbol
+        await Task.Delay(300);
+        await JS.InvokeVoidAsync("initSearchChart", "searchChart", currentSymbol);
+    }
+
+    private async Task UpdateChartAsync(decimal price)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("updateSearchChart", "searchChart", price);
+        }
+        catch (JSDisconnectedException)
+        {
+            Console.WriteLine("⚠️ Chart update skipped (circuit disconnected)");
+        }
+    }
+}

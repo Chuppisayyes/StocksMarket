@@ -1,0 +1,36 @@
+@page "/portfolio"
+
+<div class="container mt-4">
+    <h3 class="text-center text-primary fw-bold mb-4">My Investment Portfolio</h3>
+
+    <table class="table table-bordered text-center shadow-sm">
+        <thead class="table-success">
+            <tr><th>Symbol</th><th>Quantity</th><th>Avg Price</th><th>Current</th><th>Profit/Loss</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var asset in PortfolioList)
+            {
+                var profit = (asset.Current - asset.Avg) * asset.Qty;
+                <tr>
+                    <td>@asset.Symbol</td>
+                    <td>@asset.Qty</td>
+                    <td>@asset.Avg.ToString("F2")</td>
+                    <td>@asset.Current.ToString("F2")</td>
+                    <td class="@(profit >= 0 ? "text-success" : "text-danger")">
+                        @($"{profit:+0.00;-0.00}")
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    record Asset(string Symbol, int Qty, decimal Avg, decimal Current);
+    List<Asset> PortfolioList = new()
+    {
+        new("AAPL", 20, 170.00m, 231.12m),
+        new("TSLA", 10, 185.30m, 218.50m),
+        new("BTCUSDT", 1, 95000.00m, 122000.00m)
+    };
+}

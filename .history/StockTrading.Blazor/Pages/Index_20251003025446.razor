@@ -1,0 +1,73 @@
+﻿@page "/markets"
+
+<div class="container py-4">
+    <!-- Quick Search & Filters -->
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <input type="text" class="form-control" placeholder="Search symbol or company...">
+        </div>
+        <div class="col-md-2">
+            <select class="form-select">
+                <option>All Sectors</option>
+                <option>Technology</option>
+                <option>Finance</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select class="form-select">
+                <option>All Market Cap</option>
+                <option>Large</option>
+                <option>Mid</option>
+                <option>Small</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select class="form-select">
+                <option>All Exchanges</option>
+                <option>NASDAQ</option>
+                <option>NYSE</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-3">
+        <li class="nav-item"><a class="nav-link active" href="#">Top Gainers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Top Losers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">All Stocks</a></li>
+    </ul>
+
+    <!-- Realtime Table -->
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Symbol</th>
+                    <th>Price</th>
+                    <th>Change %</th>
+                    <th>Volume</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>AAPL</b></td>
+                    <td>$175.23</td>
+                    <td class="text-success">+2.1%</td>
+                    <td>1,200,000</td>
+                </tr>
+                <tr>
+                    <td><b>MSFT</b></td>
+                    <td>$320.10</td>
+                    <td class="text-danger">-1.3%</td>
+                    <td>950,000</td>
+                </tr>
+                <tr>
+                    <td><b>TSLA</b></td>
+                    <td>$850.50</td>
+                    <td class="text-success">+3.5%</td>
+                    <td>800,000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,188 @@
+﻿@page "/"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<h3 class="text-center mt-3 fw-bold text-primary">📊 SMD Stock & Crypto Dashboard</h3>
+
+<!-- Banner -->
+<div id="bannerCarousel" class="carousel slide mt-4" data-bs-ride="carousel">
+    <div class="carousel-inner rounded shadow">
+        <div class="carousel-item active">
+            <img src="/Images/banner1.jpg" class="d-block w-100" alt="Banner 1">
+        </div>
+        <div class="carousel-item">
+            <img src="/Images/banner2.jpg" class="d-block w-100" alt="Banner 2">
+        </div>
+        <div class="carousel-item">
+            <img src="/Images/banner3.jpg" class="d-block w-100" alt="Banner 3">
+        </div>
+    </div>
+</div>
+
+<!-- Crypto -->
+<div class="container mt-5">
+    <h4 class="fw-bold text-success text-center mb-4">💹 Top 5 Cryptocurrencies (Realtime)</h4>
+    <div class="row g-4">
+        @foreach (var coin in cryptoList)
+        {
+            <div class="col-md-4 col-lg-2">
+                <div class="card shadow-sm border-0 text-center p-3">
+                    <h5 class="fw-bold">@coin.Symbol</h5>
+                    @if (coin.Price > 0)
+                    {
+                        <h6 class="@GetPriceClass(coin)">
+                            @coin.Price.ToString("C2")
+                            @if (coin.Price > coin.LastPrice)
+                            {
+                                <i class="bi bi-arrow-up-short"></i>
+                            }
+                            else if (coin.Price < coin.LastPrice)
+                            {
+                                <i class="bi bi-arrow-down-short"></i>
+                            }
+                        </h6>
+                    }
+                    else
+                    {
+                        <h6 class="text-secondary">Loading...</h6>
+                    }
+
+                    <canvas id="chart-@coin.Symbol" width="150" height="100"></canvas>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Stocks -->
+<div class="container mt-5 mb-5">
+    <h4 class="fw-bold text-warning text-center mb-4">📈 Top 5 US Stocks (Realtime)</h4>
+    <div class="row g-4">
+        @foreach (var stock in stockList)
+        {
+            <div class="col-md-4 col-lg-2">
+                <div class="card shadow-sm border-0 text-center p-3">
+                    <h5 class="fw-bold">@stock.Symbol</h5>
+                    @if (stock.Price > 0)
+                    {
+                        <h6 class="@GetPriceClass(stock)">
+                            @stock.Price.ToString("C2")
+                            @if (stock.Price > stock.LastPrice)
+                            {
+                                <i class="bi bi-arrow-up-short"></i>
+                            }
+                            else if (stock.Price < stock.LastPrice)
+                            {
+                                <i class="bi bi-arrow-down-short"></i>
+                            }
+                        </h6>
+                    }
+                    else
+                    {
+                        <h6 class="text-secondary">Loading...</h6>
+                    }
+
+                    <canvas id="chart-@stock.Symbol" width="150" height="100"></canvas>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    public class MarketCard
+    {
+        public string Symbol { get; set; } = "";
+        public decimal Price { get; set; }
+        public decimal LastPrice { get; set; }
+        public List<decimal> Prices { get; set; } = new();
+        public List<string> Times { get; set; } = new();
+    }
+
+    private List<MarketCard> cryptoList = new()
+    {
+        new() { Symbol = "BINANCE:BTCUSDT" },
+        new() { Symbol = "BINANCE:ETHUSDT" },
+        new() { Symbol = "BINANCE:BNBUSDT" },
+        new() { Symbol = "BINANCE:SOLUSDT" },
+        new() { Symbol = "BINANCE:DOGEUSDT" }
+    };
+
+    private List<MarketCard> stockList = new()
+    {
+        new() { Symbol = "AAPL" },
+        new() { Symbol = "MSFT" },
+        new() { Symbol = "TSLA" },
+        new() { Symbol = "NVDA" },
+        new() { Symbol = "AMZN" }
+    };
+
+    private bool _isJsReady = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RealtimeService.ConnectAsync();
+
+        RealtimeService.OnPriceUpdateWithTime += async (symbol, price, time) =>
+        {
+            var target = cryptoList.Concat(stockList).FirstOrDefault(s => s.Symbol == symbol);
+            if (target == null) return;
+
+            target.LastPrice = target.Price;
+            target.Price = price;
+
+            target.Prices.Add(price);
+            target.Times.Add(time.ToString("HH:mm:ss"));
+
+            if (target.Prices.Count > 30)
+            {
+                target.Prices.RemoveAt(0);
+                target.Times.RemoveAt(0);
+            }
+
+            // 🔒 Chỉ gọi JS khi JSRuntime sẵn sàng
+            if (_isJsReady)
+            {
+                await InvokeAsync(async () =>
+                {
+                    await JS.InvokeVoidAsync("updateChart", target.Times, target.Prices, target.Symbol, target.Price > target.LastPrice);
+                    StateHasChanged();
+                });
+            }
+        };
+
+        foreach (var item in cryptoList.Concat(stockList))
+        {
+            RealtimeService.SubscribeSymbol(item.Symbol);
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            foreach (var item in cryptoList.Concat(stockList))
+            {
+                await JS.InvokeVoidAsync("initChart", item.Symbol);
+            }
+
+            _isJsReady = true; // ✅ JSRuntime đã sẵn sàng
+        }
+    }
+
+    public string GetPriceClass(MarketCard card)
+    {
+        if (card.Price > card.LastPrice) return "text-success fw-bold";
+        if (card.Price < card.LastPrice) return "text-danger fw-bold";
+        return "text-secondary fw-bold";
+    }
+
+    public void Dispose()
+    {
+        foreach (var item in cryptoList.Concat(stockList))
+            RealtimeService.UnsubscribeSymbol(item.Symbol);
+
+        RealtimeService.Disconnect();
+    }
+}

@@ -1,0 +1,74 @@
+@page "/portfolio"
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Total Value</h5>
+                    <h2 class="text-primary">$25,000</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>P/L Today</h5>
+                    <h2 class="text-success">+$350</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Total P/L</h5>
+                    <h2 class="text-success">+$2,100</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Sector Allocation</div>
+                <div class="card-body">
+                    <canvas id="pieChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Holdings</div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Quantity</th>
+                                <th>Avg Buy</th>
+                                <th>Current Price</th>
+                                <th>P/L</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>AAPL</td>
+                                <td>50</td>
+                                <td>$170.00</td>
+                                <td>$175.23</td>
+                                <td class="text-success">+$261.50</td>
+                            </tr>
+                            <tr>
+                                <td>TSLA</td>
+                                <td>10</td>
+                                <td>$800.00</td>
+                                <td>$850.50</td>
+                                <td class="text-success">+$505.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

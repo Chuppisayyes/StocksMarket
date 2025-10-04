@@ -1,0 +1,105 @@
+﻿@page "/"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<h3 class="text-center mt-3 fw-bold">📊 Stock Market Dashboard</h3>
+
+<!-- Banner Auto Slide -->
+<div id="bannerCarousel" class="carousel slide mt-3" data-bs-ride="carousel">
+    <div class="carousel-inner rounded shadow">
+        <div class="carousel-item active">
+            <img src="/Images/banner1.jpg" class="d-block w-100" alt="Banner 1">
+        </div>
+        <div class="carousel-item">
+            <img src="/Images/banner2.jpg" class="d-block w-100" alt="Banner 2">
+        </div>
+        <div class="carousel-item">
+            <img src="/Images/banner3.jpg" class="d-block w-100" alt="Banner 3">
+        </div>
+    </div>
+</div>
+
+<!-- Top 5 Stocks -->
+<div class="container mt-5">
+    <h4 class="fw-bold mb-3 text-center text-primary">🔥 Top 5 Realtime Stocks</h4>
+
+    <div class="row g-4">
+        @foreach (var stock in stocks)
+        {
+            <div class="col-md-4 col-lg-2">
+                <div class="card shadow-sm border-0 p-3 text-center">
+                    <h5 class="fw-bold">@stock.Symbol</h5>
+                    <h6 class="text-success">@stock.Price.ToString("C2")</h6>
+                    <canvas id="chart-@stock.Symbol" width="150" height="100"></canvas>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    public class StockCard
+    {
+        public string Symbol { get; set; } = "";
+        public decimal Price { get; set; }
+        public List<decimal> Prices { get; set; } = new();
+        public List<string> Times { get; set; } = new();
+    }
+
+    private List<StockCard> stocks = new()
+    {
+        new StockCard { Symbol = "AAPL" },
+        new StockCard { Symbol = "MSFT" },
+        new StockCard { Symbol = "TSLA" },
+        new StockCard { Symbol = "NVDA" },
+        new StockCard { Symbol = "AMZN" }
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RealtimeService.ConnectAsync();
+        RealtimeService.OnPriceUpdateWithTime += async (symbol, price, time) =>
+        {
+            var stock = stocks.FirstOrDefault(s => s.Symbol == symbol);
+            if (stock != null)
+            {
+                stock.Price = price;
+                stock.Prices.Add(price);
+                stock.Times.Add(time.ToString("HH:mm:ss"));
+
+                if (stock.Prices.Count > 20)
+                {
+                    stock.Prices.RemoveAt(0);
+                    stock.Times.RemoveAt(0);
+                }
+
+                await JS.InvokeVoidAsync("updateChart", new object[] { stock.Times, stock.Prices, stock.Symbol });
+                await InvokeAsync(StateHasChanged);
+            }
+        };
+
+        foreach (var s in stocks)
+        {
+            RealtimeService.SubscribeSymbol(s.Symbol);
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            foreach (var s in stocks)
+            {
+                await JS.InvokeVoidAsync("initChart");
+            }
+        }
+    }
+
+    public void Dispose()
+    {
+        foreach (var s in stocks)
+            RealtimeService.UnsubscribeSymbol(s.Symbol);
+        RealtimeService.Disconnect();
+    }
+}

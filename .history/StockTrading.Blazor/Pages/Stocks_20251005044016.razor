@@ -1,0 +1,59 @@
+@page "/stocks"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<div class="container mt-4">
+    <h3 class="text-center fw-bold text-primary mb-4">Stocks Watchlist</h3>
+
+    <div class="row g-3 justify-content-center">
+        @foreach (var stock in StockSymbols)
+        {
+            <div class="col-md-3 col-6">
+                <div class="card text-center shadow-sm p-2">
+                    <h6 class="fw-bold">@stock</h6>
+                    <h5 class="@(PriceUp(stock) ? "text-success" : "text-danger")">
+                        @GetPrice(stock).ToString("F2")
+                        <i class="@(PriceUp(stock) ? "bi bi-arrow-up" : "bi bi-arrow-down")"></i>
+                    </h5>
+                    <div class="chart-container"><canvas id="chart_@stock"></canvas></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private readonly string[] StockSymbols = { "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA" };
+    private readonly Dictionary<string, decimal> last = new();
+    private readonly Dictionary<string, decimal> prev = new();
+    private bool init;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RealtimeService.EnsureConnectedAsync();
+        foreach (var s in StockSymbols)
+            await RealtimeService.SubscribeSymbolAsync(s);
+
+        RealtimeService.TradeReceived += async (symbol, price, time) =>
+        {
+            if (!StockSymbols.Contains(symbol)) return;
+            prev[symbol] = last.ContainsKey(symbol) ? last[symbol] : price;
+            last[symbol] = price;
+            await InvokeAsync(async () => await JS.InvokeVoidAsync("updateChart", symbol, price));
+            StateHasChanged();
+        };
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !init)
+        {
+            init = true;
+            await JS.InvokeVoidAsync("initAllCharts", StockSymbols);
+        }
+    }
+
+    private decimal GetPrice(string s) => last.ContainsKey(s) ? last[s] : 0;
+    private bool PriceUp(string s) => !prev.ContainsKey(s) || last[s] >= prev[s];
+}

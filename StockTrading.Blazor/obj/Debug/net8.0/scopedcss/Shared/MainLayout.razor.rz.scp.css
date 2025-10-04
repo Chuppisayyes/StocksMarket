@@ -3,6 +3,11 @@
     padding: 0 auto;
     box-sizing: border-box;
 }
+
 .main-layout[b-z3l040xznt] {
     background-color: #F2EFE7;
+
+    .main-content {
+        margin-top: 100px !important;
+    }
 }

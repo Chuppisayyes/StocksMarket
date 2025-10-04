@@ -1,0 +1,67 @@
+@page "/searching"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <h3 class="fw-bold text-primary">🔍 Search Stock / Crypto</h3>
+        <div class="input-group mt-3">
+            <input class="form-control" @bind="symbol" placeholder="Enter symbol (AAPL, TSLA, BTCUSDT, ...)" />
+            <button class="btn btn-success" @onclick="SearchSymbol">Search</button>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(currentSymbol))
+    {
+        <div class="card text-center shadow-sm p-3">
+            <h5>@currentSymbol</h5>
+            <h4 class="@(PriceUp ? "text-success" : "text-danger")">
+                @currentPrice.ToString("F2") <i class="@(PriceUp ? "bi bi-arrow-up" : "bi bi-arrow-down")"></i>
+            </h4>
+            <canvas id="searchChart"></canvas>
+        </div>
+    }
+</div>
+
+@code {
+    private string symbol = string.Empty;
+    private string currentSymbol = string.Empty;
+    private decimal currentPrice;
+    private decimal lastPrice;
+    private bool PriceUp = true;
+    private bool chartInit = false;
+
+    private async Task SearchSymbol()
+    {
+        if (string.IsNullOrWhiteSpace(symbol)) return;
+
+        currentSymbol = symbol.Trim().ToUpper();
+        if (!currentSymbol.Contains(":"))
+        {
+            if (currentSymbol.EndsWith("USDT"))
+                currentSymbol = $"BINANCE:{currentSymbol}";
+            else
+                currentSymbol = currentSymbol;
+        }
+
+        await RealtimeService.SubscribeSymbolAsync(currentSymbol);
+        RealtimeService.Subscribe(currentSymbol, async (price, time) =>
+        {
+            PriceUp = price >= lastPrice;
+            lastPrice = price;
+            currentPrice = price;
+            await InvokeAsync(async () =>
+            {
+                await JS.InvokeVoidAsync("updateChart", "searchChart", price);
+                StateHasChanged();
+            });
+        });
+
+        if (!chartInit)
+        {
+            await JS.InvokeVoidAsync("initChart", "searchChart");
+            chartInit = true;
+        }
+    }
+}

@@ -1,0 +1,64 @@
+@page "/searching"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<h3 class="text-center mb-3">🔎 Search Stock Symbol</h3>
+
+<div class="d-flex justify-content-center mb-3">
+    <input class="form-control w-50 me-2" @bind="symbol" placeholder="Enter stock symbol (AAPL, TSLA...)" />
+    <button class="btn btn-primary" @onclick="SearchSymbol">Search</button>
+</div>
+
+@if (currentSymbol != null)
+{
+    <div class="card shadow-sm p-3 text-center">
+        <h5>@currentSymbol</h5>
+        <p class="@priceColor">
+            @currentPrice.ToString("0.00")
+            <i class="@icon"></i>
+        </p>
+        <canvas id="chart-@currentSymbol" height="100"></canvas>
+    </div>
+}
+
+@code {
+    private string? symbol;
+    private string? currentSymbol;
+    private decimal currentPrice;
+    private decimal lastPrice;
+    private string priceColor = "text-secondary";
+    private string icon = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RealtimeService.ConnectAsync();
+        RealtimeService.OnPriceUpdateWithTime += async (s, p, t) =>
+        {
+            if (s == currentSymbol)
+            {
+                await InvokeAsync(async () =>
+                {
+                    lastPrice = currentPrice;
+                    currentPrice = p;
+                    priceColor = p >= lastPrice ? "text-success" : "text-danger";
+                    icon = p >= lastPrice ? "bi bi-arrow-up" : "bi bi-arrow-down";
+                    await JS.InvokeVoidAsync("updateChartData", s, p);
+                    StateHasChanged();
+                });
+            }
+        };
+    }
+
+    private async Task SearchSymbol()
+    {
+        if (string.IsNullOrWhiteSpace(symbol)) return;
+
+        if (currentSymbol != null)
+            await JS.InvokeVoidAsync("destroyChart", currentSymbol);
+
+        currentSymbol = symbol.ToUpper();
+        await JS.InvokeVoidAsync("initChart", currentSymbol);
+        RealtimeService.SubscribeSymbol(currentSymbol);
+    }
+}

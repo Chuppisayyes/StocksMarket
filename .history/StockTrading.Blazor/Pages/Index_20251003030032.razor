@@ -1,0 +1,103 @@
+﻿
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-4 fw-bold text-primary">SMD Stock Market</h1>
+            <p class="lead">Realtime prices for top 5 stocks. Updated live!</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <img src="/Images/StockLogo.png" alt="Stock Logo" class="img-fluid" style="max-height:120px;">
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <i class="fas fa-chart-line"></i> Realtime Price Chart
+        </div>
+        <div class="card-body">
+            <canvas id="marketChart" height="120"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            <i class="fas fa-list"></i> Top 5 Stocks
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Price</th>
+                        <th>Change</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in topStocks)
+                    {
+                        <tr>
+                            <td><b>@s.Symbol</b></td>
+                            <td>@s.Price.ToString("C")</td>
+                            <td class="@(s.Change >= 0 ? "text-success" : "text-danger")">@(s.Change >= 0 ? "+" : "")@s.Change.ToString("0.##")%</td>
+                            <td>@s.Time.ToString("HH:mm:ss")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<StockRealtimeDto> topStocks = new()
+    {
+        new StockRealtimeDto { Symbol = "AAPL" },
+        new StockRealtimeDto { Symbol = "MSFT" },
+        new StockRealtimeDto { Symbol = "TSLA" },
+        new StockRealtimeDto { Symbol = "AMZN" },
+        new StockRealtimeDto { Symbol = "GOOG" }
+    };
+
+    protected override void OnInitialized()
+    {
+        RealtimeService.OnPriceUpdateWithTime += OnPriceUpdate;
+        RealtimeService.ConnectAsync();
+        foreach (var s in topStocks)
+        {
+            RealtimeService.Subscribe(s.Symbol);
+        }
+    }
+
+    private void OnPriceUpdate(string symbol, decimal price, DateTime time)
+    {
+        var stock = topStocks.FirstOrDefault(x => x.Symbol == symbol);
+        if (stock != null)
+        {
+            stock.Change = stock.Price == 0 ? 0 : ((price - stock.Price) / stock.Price) * 100;
+            stock.Price = price;
+            stock.Time = time;
+            InvokeAsync(StateHasChanged);
+            UpdateChart();
+        }
+    }
+
+    private async void UpdateChart()
+    {
+        var labels = topStocks.Select(x => x.Time.ToString("HH:mm:ss")).ToList();
+        var prices = topStocks.Select(x => x.Price).ToList();
+        await JS.InvokeVoidAsync("updateChart", labels, prices, "Top 5");
+    }
+
+    public class StockRealtimeDto
+    {
+        public string Symbol { get; set; } = "";
+        public decimal Price { get; set; }
+        public decimal Change { get; set; }
+        public DateTime Time { get; set; } = DateTime.Now;
+    }
+}

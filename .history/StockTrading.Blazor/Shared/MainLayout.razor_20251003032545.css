@@ -1,0 +1,13 @@
+* {
+    margin: 0;
+    padding: 0 auto;
+    box-sizing: border-box;
+}
+
+.main-layout {
+    background-color: #F2EFE7;
+
+    .main-content {
+        margin-top: 2324px;
+    }
+}

@@ -1,0 +1,101 @@
+@page "/searching"
+@using StockTrading.Blazor.Services
+@inject IJSRuntime JS
+@inject FinnhubRealtimeService RealtimeService
+
+<div class="container py-5">
+    <h2 class="text-center fw-bold mb-4 text-primary">
+        🔍 Search Stock Symbol
+    </h2>
+
+    <p class="text-center text-muted mb-4">
+        Enter any stock or crypto symbol to view its realtime price & mini chart.
+    </p>
+
+    <div class="d-flex justify-content-center mb-4">
+        <input @bind="symbol" class="form-control w-50 me-2 border-primary shadow-sm" placeholder="e.g., AAPL, TSLA, BNB, BTCUSDT" />
+        <button class="btn btn-primary px-4 fw-bold" @onclick="SearchSymbol">
+            Search
+        </button>
+    </div>
+
+    @if (!string.IsNullOrEmpty(currentSymbol))
+    {
+        <div class="card shadow-sm mx-auto text-center p-4" style="max-width:600px;">
+            <h4 class="fw-bold text-dark">@currentSymbol</h4>
+            <h5 class="@GetPriceClass()">@latestPrice.ToString("0.00") @GetArrow()</h5>
+            <canvas id="chart-@SafeChartId(currentSymbol)" height="150"></canvas>
+        </div>
+    }
+</div>
+
+@code {
+    private string symbol;
+    private string currentSymbol;
+    private decimal latestPrice = 0;
+    private decimal previousPrice = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        RealtimeService.OnTradeReceived += HandleTradeUpdate;
+    }
+
+    private string SafeChartId(string input)
+        => input.Replace(":", "_").Replace("-", "_");
+
+    private async Task SearchSymbol()
+    {
+        if (string.IsNullOrWhiteSpace(symbol)) return;
+
+        // 🧠 Auto normalize user input
+        string normalized = symbol.Trim().ToUpper();
+        if (!normalized.StartsWith("BINANCE:") && !normalized.StartsWith("NASDAQ:") && !normalized.StartsWith("NYSE:"))
+        {
+            if (normalized.EndsWith("USD") || normalized.EndsWith("-USD"))
+                normalized = "BINANCE:" + normalized.Replace("-", "");
+            else
+                normalized = "BINANCE:" + normalized + "USDT";
+        }
+
+        // 🔄 Destroy previous chart if any
+        if (!string.IsNullOrEmpty(currentSymbol))
+            await JS.InvokeVoidAsync("destroyChart", currentSymbol);
+
+        currentSymbol = normalized;
+        previousPrice = 0;
+        latestPrice = 0;
+
+        await JS.InvokeVoidAsync("initChart", currentSymbol);
+        RealtimeService.SubscribeSymbol(currentSymbol);
+    }
+
+    private async void HandleTradeUpdate(string symbol, decimal price)
+    {
+        if (symbol != currentSymbol) return;
+
+        previousPrice = latestPrice;
+        latestPrice = price;
+
+        await JS.InvokeVoidAsync("updateChartData", currentSymbol, price);
+        StateHasChanged();
+    }
+
+    private string GetPriceClass()
+    {
+        if (latestPrice > previousPrice) return "text-success fw-bold";
+        if (latestPrice < previousPrice) return "text-danger fw-bold";
+        return "text-secondary fw-bold";
+    }
+
+    private MarkupString GetArrow()
+    {
+        if (latestPrice > previousPrice) return (MarkupString)"<span style='color:green;'>↑</span>";
+        if (latestPrice < previousPrice) return (MarkupString)"<span style='color:red;'>↓</span>";
+        return (MarkupString)"";
+    }
+
+    public void Dispose()
+    {
+        RealtimeService.OnTradeReceived -= HandleTradeUpdate;
+    }
+}

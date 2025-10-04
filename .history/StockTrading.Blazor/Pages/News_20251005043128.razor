@@ -1,0 +1,26 @@
+@page "/news"
+
+<div class="container mt-4">
+    <h3 class="fw-bold text-center text-primary mb-4">📰 Financial News</h3>
+
+    <div class="list-group">
+        @foreach (var item in NewsList)
+        {
+            <a href="#" class="list-group-item list-group-item-action">
+                <h5>@item.Title</h5>
+                <p class="text-muted">@item.Summary</p>
+                <small>@item.Time.ToString("MMM dd, yyyy HH:mm")</small>
+            </a>
+        }
+    </div>
+</div>
+
+@code {
+    record NewsItem(string Title, string Summary, DateTime Time);
+    List<NewsItem> NewsList = new()
+    {
+        new("Fed Signals Rate Cut in 2025", "Markets rally as Federal Reserve hints potential rate cuts.", DateTime.Now),
+        new("Tech Stocks Lead Gains", "NASDAQ surges as AI optimism continues to grow.", DateTime.Now.AddMinutes(-30)),
+        new("Oil Prices Climb", "Crude oil hits $90 amid Middle East tensions.", DateTime.Now.AddHours(-1))
+    };
+}

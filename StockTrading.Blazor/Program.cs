@@ -9,7 +9,7 @@ builder.Services.AddServerSideBlazor();
 // Service Finnhub
 builder.Services.AddSingleton<FinnhubRealtimeService>();
 builder.Services.AddMudServices();
-
+builder.Services.AddHttpClient();
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())

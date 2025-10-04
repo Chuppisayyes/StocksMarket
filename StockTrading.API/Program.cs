@@ -17,7 +17,8 @@ builder.Services.AddScoped<IStockRepository, StockRepository>();
 // Services
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ITradeService, TradeService>();
-builder.Services.AddScoped<IStockService, StockService>();
+builder.Services.AddHttpClient<IStockService, StockService>();
+builder.Services.AddHttpClient(); // cho Stock API service
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
