@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("StockTrading.Blazor")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e29a0ed7745de9a2c03c86c45354454d969d21a1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+512c57f2f99382147d7d7b5f242bdc06e1240682")]
 [assembly: System.Reflection.AssemblyProductAttribute("StockTrading.Blazor")]
 [assembly: System.Reflection.AssemblyTitleAttribute("StockTrading.Blazor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
