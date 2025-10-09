@@ -3,31 +3,137 @@
 @inject FinnhubRealtimeService RealtimeService
 @inject IJSRuntime JS
 
-<div class="container py-4">
-    <div class="d-flex justify-content-center align-items-center mb-4">
-        <input class="form-control form-control-lg me-2 shadow-sm rounded-pill" style="max-width: 600px"
-               placeholder="Search Stock / Crypto" @bind="symbol" />
-        <button class="btn btn-success px-4 rounded-pill" @onclick="SearchSymbol">Search</button>
-    </div>
-
-    @if (!string.IsNullOrEmpty(currentSymbol))
-    {
-        <div class="card mx-auto shadow-lg border-0 p-4" style="max-width: 700px; background-color: #F9F9F7;">
-            <h4 class="text-center fw-bold mb-3">@currentSymbol</h4>
-
-            <h5 class="text-center mb-3 @(isUp ? "text-success" : "text-danger")">
-                @price.ToString("F2")
-                <i class="bi @(isUp ? "bi-arrow-up" : "bi-arrow-down")"></i>
-            </h5>
-
-            <div class="chart-wrapper mx-auto" style="width: 100%; max-width: 600px; height: 280px;">
-                <canvas id="searchChart"></canvas>
-            </div>
-
-            <p class="text-center mt-3 text-secondary small">Updated: @lastUpdated.ToString("HH:mm:ss")</p>
+<div class="search-container py-5">
+    <div class="container">
+        <!-- HEADER -->
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-primary text-uppercase">Live Market Search</h2>
+            <p class="text-secondary fs-5">Track any stock or cryptocurrency in real time</p>
+            <div class="divider mx-auto mb-4"></div>
         </div>
-    }
+
+        <!-- SEARCH BAR -->
+        <div class="search-bar d-flex justify-content-center align-items-center flex-wrap gap-3 mb-5">
+            <input class="form-control form-control-lg shadow-sm rounded-pill px-4"
+                   style="max-width: 600px;" placeholder="Enter Stock / Crypto Symbol (e.g., AAPL, BINANCE:BTCUSDT)"
+                   @bind="symbol" @bind:event="oninput" />
+            <button class="btn btn-gradient px-4 py-2 rounded-pill fw-semibold" @onclick="SearchSymbol">
+                <i class="bi bi-search me-2"></i> Search
+            </button>
+        </div>
+
+        <!-- RESULT CARD -->
+        @if (!string.IsNullOrEmpty(currentSymbol))
+        {
+            <div class="card result-card mx-auto shadow-lg border-0 rounded-4 p-4"
+                 style="max-width: 700px;">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+                    <h4 class="fw-bold text-primary mb-0">
+                        <i class="bi bi-activity me-2"></i>@currentSymbol
+                    </h4>
+                    <span class="badge bg-light text-dark small px-3 py-2 shadow-sm">
+                        Updated: @lastUpdated.ToString("HH:mm:ss")
+                    </span>
+                </div>
+
+                <div class="text-center my-3">
+                    <h2 class="fw-bold @(isUp ? "text-success" : "text-danger") mb-0 display-6">
+                        @price.ToString("F2")
+                        <i class="bi @(isUp ? "bi-graph-up-arrow" : "bi-graph-down-arrow")"></i>
+                    </h2>
+                    <p class="text-muted small mb-0">@(isUp ? "Price increasing" : "Price dropping")</p>
+                </div>
+
+                <div class="chart-wrapper mx-auto my-4">
+                    <canvas id="searchChart"></canvas>
+                </div>
+
+                <div class="text-center mt-4">
+                    <span class="text-muted small">
+                        <i class="bi bi-broadcast me-1 text-primary"></i> Real-time data powered by <strong>Finnhub API</strong>
+                    </span>
+                </div>
+            </div>
+        }
+    </div>
 </div>
+
+<style>
+    /* ===== GLOBAL ===== */
+    h2, h3, h4, p, span {
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    .divider {
+        width: 80px;
+        height: 4px;
+        background-color: #0d6efd;
+        border-radius: 10px;
+    }
+
+    /* ===== BACKGROUND SECTION ===== */
+    .search-container {
+        background: linear-gradient(180deg, #f8fbff 0%, #eef3f9 100%);
+        min-height: 100vh;
+    }
+
+    /* ===== SEARCH BAR ===== */
+    .form-control {
+        transition: all 0.25s ease-in-out;
+        border: 1px solid #d0d7e0;
+    }
+
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+
+    .btn-gradient {
+        background: linear-gradient(90deg, #0d6efd, #00b4d8);
+        color: white;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+        background: linear-gradient(90deg, #084298, #0096c7);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0, 123, 255, 0.2);
+    }
+
+    /* ===== CARD RESULT ===== */
+    .result-card {
+        background-color: #ffffff;
+        transition: all 0.3s ease;
+    }
+
+    .result-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .chart-wrapper {
+        width: 100%;
+        max-width: 600px;
+        height: 300px;
+        position: relative;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @@media (max-width: 768px) {
+        .btn-gradient {
+            width: 100%;
+        }
+
+        .result-card {
+            padding: 1.5rem;
+        }
+
+        h2.display-6 {
+            font-size: 1.8rem;
+        }
+    }
+</style>
 
 @code {
     private string symbol = string.Empty;
@@ -39,7 +145,8 @@
 
     protected override async Task OnInitializedAsync()
     {
-        // Subscribe realtime callback
+        await RealtimeService.EnsureConnectedAsync();
+
         RealtimeService.TradeReceived += async (sym, newPrice, time) =>
         {
             if (string.Equals(sym, currentSymbol, StringComparison.OrdinalIgnoreCase))
@@ -68,16 +175,20 @@
         isUp = true;
         lastUpdated = DateTime.Now;
 
-        // Reconnect if needed
         await RealtimeService.EnsureConnectedAsync();
-
-        // Unsubscribe all & subscribe new
         await RealtimeService.UnsubscribeAllAsync();
         await RealtimeService.SubscribeSymbolAsync(currentSymbol);
 
-        // Init chart for this symbol
         await Task.Delay(300);
-        await JS.InvokeVoidAsync("initSearchChart", "searchChart", currentSymbol);
+
+        try
+        {
+            await JS.InvokeVoidAsync("initSearchChart", "searchChart", currentSymbol);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error initializing chart: {ex.Message}");
+        }
     }
 
     private async Task UpdateChartAsync(decimal price)
@@ -88,7 +199,11 @@
         }
         catch (JSDisconnectedException)
         {
-            Console.WriteLine("⚠️ Chart update skipped (circuit disconnected)");
+            Console.WriteLine("Chart update skipped (circuit disconnected)");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Chart update error: {ex.Message}");
         }
     }
 }

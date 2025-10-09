@@ -3,57 +3,127 @@
 @inject FinnhubRealtimeService RealtimeService
 @inject IJSRuntime JS
 
-<div class="container mt-4">
-    <h3 class="text-center fw-bold text-primary mb-4">Stocks Watchlist</h3>
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary text-uppercase">Stocks Watchlist</h2>
+        <p class="text-secondary">Live price updates for your top tracked companies</p>
+    </div>
 
-    <div class="row g-3 justify-content-center">
+    <div class="row g-4 justify-content-center">
         @foreach (var stock in StockSymbols)
         {
-            <div class="col-md-3 col-6">
-                <div class="card text-center shadow-sm p-2">
-                    <h6 class="fw-bold">@stock</h6>
-                    <h5 class="@(PriceUp(stock) ? "text-success" : "text-danger")">
+            <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                <div class="card stock-card text-center border-0 shadow-sm rounded-4 p-3">
+                    <h6 class="fw-semibold text-muted">@stock</h6>
+                    <h5 class="@(PriceUp(stock) ? "text-success" : "text-danger") fw-bold mb-2">
                         @GetPrice(stock).ToString("F2")
                         <i class="@(PriceUp(stock) ? "bi bi-arrow-up" : "bi bi-arrow-down")"></i>
                     </h5>
-                    <div class="chart-container"><canvas id="chart_@stock"></canvas></div>
+                    <div class="chart-container mx-auto">
+                        <canvas id="chart_@stock"></canvas>
+                    </div>
                 </div>
             </div>
         }
     </div>
+
+    <div class="mt-5 text-center">
+        <h4 class="fw-bold text-primary mb-3">Market Highlights</h4>
+        <ul class="list-group shadow-sm rounded-4 overflow-hidden">
+            <li class="list-group-item">S&P 500 extends rally with tech sector strength.</li>
+            <li class="list-group-item">Global markets await next Fed decision.</li>
+            <li class="list-group-item">Oil prices stabilize after sharp rebound.</li>
+            <li class="list-group-item">Asian markets show mixed performance this week.</li>
+        </ul>
+    </div>
 </div>
+
+<style>
+    h2, h4, p {
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    .stock-card {
+        background-color: #FDFDFD;
+        transition: all 0.25s ease-in-out;
+    }
+
+    .stock-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .chart-container {
+        width: 100%;
+        height: 120px;
+        position: relative;
+    }
+
+    .list-group-item {
+        font-family: "Poppins", sans-serif;
+        background-color: #FAFAFA;
+        font-size: 15px;
+        border-left: 4px solid #0d6efd;
+    }
+
+    .list-group-item:nth-child(even) {
+        background-color: #F8F9FA;
+    }
+
+    .text-primary {
+        color: #0d6efd !important;
+    }
+</style>
 
 @code {
     private readonly string[] StockSymbols = { "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA" };
-    private readonly Dictionary<string, decimal> last = new();
-    private readonly Dictionary<string, decimal> prev = new();
-    private bool init;
+    private readonly Dictionary<string, decimal> lastPrice = new();
+    private readonly Dictionary<string, decimal> prevPrice = new();
+    private bool initialized = false;
 
     protected override async Task OnInitializedAsync()
     {
         await RealtimeService.EnsureConnectedAsync();
-        foreach (var s in StockSymbols)
-            await RealtimeService.SubscribeSymbolAsync(s);
+
+        foreach (var symbol in StockSymbols)
+            await RealtimeService.SubscribeSymbolAsync(symbol);
 
         RealtimeService.TradeReceived += async (symbol, price, time) =>
         {
             if (!StockSymbols.Contains(symbol)) return;
-            prev[symbol] = last.ContainsKey(symbol) ? last[symbol] : price;
-            last[symbol] = price;
-            await InvokeAsync(async () => await JS.InvokeVoidAsync("updateChart", symbol, price));
-            StateHasChanged();
+
+            prevPrice[symbol] = lastPrice.ContainsKey(symbol) ? lastPrice[symbol] : price;
+            lastPrice[symbol] = price;
+
+            await InvokeAsync(async () =>
+            {
+                await UpdateChartAsync(symbol, price);
+                StateHasChanged();
+            });
         };
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender && !init)
+        if (firstRender && !initialized)
         {
-            init = true;
-            await JS.InvokeVoidAsync("initAllCharts", StockSymbols);
+            initialized = true;
+            await JS.InvokeVoidAsync("initAllCharts", (object)StockSymbols);
         }
     }
 
-    private decimal GetPrice(string s) => last.ContainsKey(s) ? last[s] : 0;
-    private bool PriceUp(string s) => !prev.ContainsKey(s) || last[s] >= prev[s];
+    private decimal GetPrice(string symbol) => lastPrice.ContainsKey(symbol) ? lastPrice[symbol] : 0;
+    private bool PriceUp(string symbol) => !prevPrice.ContainsKey(symbol) || lastPrice[symbol] >= prevPrice[symbol];
+
+    private async Task UpdateChartAsync(string symbol, decimal price)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("updateChart", symbol, price);
+        }
+        catch (JSDisconnectedException)
+        {
+            Console.WriteLine($"⚠️ JS disconnected while updating {symbol}");
+        }
+    }
 }

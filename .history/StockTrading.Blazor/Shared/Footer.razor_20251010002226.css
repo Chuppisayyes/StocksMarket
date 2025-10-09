@@ -1,0 +1,149 @@
+<footer class="footer mt-5 pt-5 pb-3 text-light">
+    <div class="container">
+        <div class="row gy-5">
+            <!-- Column 1 -->
+            <div class="col-lg-3 col-md-6">
+                <h5 class="fw-bold mb-3">SMD Investment</h5>
+                <p class="small text-white-50">
+                    A global platform for real-time trading analytics, stock data, and financial insights.
+                    Empowering investors with intelligent tools and seamless experiences.
+                </p>
+
+                <div class="social-links mt-3">
+                    <a href="#" class="me-3"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="me-3"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="me-3"><i class="bi bi-linkedin"></i></a>
+                    <a href="#"><i class="bi bi-envelope"></i></a>
+                </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="col-lg-3 col-md-6">
+                <h6 class="fw-bold text-uppercase mb-3">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="/" class="footer-link"><i class="bi bi-house-door me-2"></i>Home</a></li>
+                    <li class="mb-2"><a href="/markets" class="footer-link"><i class="bi bi-bar-chart me-2"></i>Markets</a></li>
+                    <li class="mb-2"><a href="/portfolio" class="footer-link"><i class="bi bi-wallet2 me-2"></i>Portfolio</a></li>
+                    <li class="mb-2"><a href="/news" class="footer-link"><i class="bi bi-newspaper me-2"></i>News</a></li>
+                    <li><a href="/about" class="footer-link"><i class="bi bi-info-circle me-2"></i>About Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="col-lg-3 col-md-6">
+                <h6 class="fw-bold text-uppercase mb-3">Our Services</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><i class="bi bi-check-circle text-primary me-2"></i> Real-time Stock Data</li>
+                    <li class="mb-2"><i class="bi bi-check-circle text-primary me-2"></i> Portfolio Tracking</li>
+                    <li class="mb-2"><i class="bi bi-check-circle text-primary me-2"></i> Market Insights & News</li>
+                    <li class="mb-2"><i class="bi bi-check-circle text-primary me-2"></i> Crypto Price Feeds</li>
+                    <li><i class="bi bi-check-circle text-primary me-2"></i> Risk Analytics Tools</li>
+                </ul>
+            </div>
+
+            <!-- Column 4 -->
+            <div class="col-lg-3 col-md-6">
+                <h6 class="fw-bold text-uppercase mb-3">Newsletter</h6>
+                <p class="small text-white-50 mb-3">Subscribe to our newsletter for the latest market trends and insights.</p>
+                <form class="d-flex mb-3">
+                    <input type="email" class="form-control rounded-start-pill border-0 shadow-sm" placeholder="Your email">
+                    <button class="btn btn-primary rounded-end-pill px-3"><i class="bi bi-send"></i></button>
+                </form>
+                <p class="small text-white-50 mb-0"><i class="bi bi-geo-alt me-2 text-primary"></i> Ho Chi Minh City, Vietnam</p>
+            </div>
+        </div>
+
+        <hr class="border-light opacity-25 mt-4" />
+
+        <div class="text-center small text-white-50">
+            <span>© @DateTime.Now.Year SMD Investment Platform. All Rights Reserved.</span>
+        </div>
+    </div>
+</footer>
+
+<style>
+    /* ===== FOOTER BASE ===== */
+    .footer {
+        background: linear-gradient(180deg, #0b1623 0%, #12273e 100%);
+        color: #fff;
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    .footer h5, .footer h6 {
+        letter-spacing: 0.6px;
+    }
+
+    .footer p, .footer ul, .footer a, .footer span {
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    /* ===== LINKS ===== */
+    .footer-link {
+        color: #d7e3f5;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .footer-link:hover {
+        color: #0d6efd;
+        transform: translateX(3px);
+    }
+
+    /* ===== SOCIAL ICONS ===== */
+    .social-links a {
+        color: #ffffffcc;
+        font-size: 1.4rem;
+        transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+        color: #0d6efd;
+        transform: translateY(-3px);
+    }
+
+    /* ===== FORM ===== */
+    .footer input[type="email"] {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .footer input::placeholder {
+        color: #999;
+    }
+
+    .footer button {
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .footer button:hover {
+        background-color: #084298;
+        transform: scale(1.05);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @@media (max-width: 992px) {
+        .footer {
+            text-align: center;
+        }
+
+        .footer .social-links {
+            justify-content: center;
+        }
+
+        .footer form {
+            flex-direction: column;
+        }
+
+        .footer input[type="email"] {
+            border-radius: 50px !important;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer button {
+            border-radius: 50px !important;
+            width: 100%;
+        }
+    }
+</style>

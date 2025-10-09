@@ -1,0 +1,155 @@
+@page "/searching"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary text-uppercase">Live Search</h2>
+        <p class="text-secondary">Track any stock or crypto in real time</p>
+    </div>
+
+    <!-- Search bar -->
+    <div class="d-flex justify-content-center align-items-center mb-5 flex-wrap">
+        <input class="form-control form-control-lg me-2 shadow-sm rounded-pill"
+               style="max-width: 600px;" placeholder="Enter Stock / Crypto Symbol (e.g., AAPL, BINANCE:BTCUSDT)"
+               @bind="symbol" @bind:event="oninput" />
+        <button class="btn btn-primary px-4 rounded-pill mt-3 mt-md-0" @onclick="SearchSymbol">
+            <i class="bi bi-search me-1"></i> Search
+        </button>
+    </div>
+
+    <!-- Result Card -->
+    @if (!string.IsNullOrEmpty(currentSymbol))
+    {
+        <div class="card mx-auto shadow-lg border-0 p-4 rounded-4" style="max-width: 700px; background-color: #F9F9F7;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold text-primary">@currentSymbol</h4>
+                <span class="badge bg-light text-dark small px-3 py-2 shadow-sm">
+                    Updated: @lastUpdated.ToString("HH:mm:ss")
+                </span>
+            </div>
+
+            <h3 class="text-center fw-bold @(isUp ? "text-success" : "text-danger") mb-3">
+                @price.ToString("F2")
+                <i class="bi @(isUp ? "bi-arrow-up" : "bi-arrow-down")"></i>
+            </h3>
+
+            <div class="chart-wrapper mx-auto my-3">
+                <canvas id="searchChart"></canvas>
+            </div>
+
+            <div class="text-center mt-3">
+                <span class="text-muted small">
+                    Data provided in real time via Finnhub API.
+                </span>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    h2, p, h3, h4 {
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    .form-control {
+        transition: all 0.25s ease-in-out;
+    }
+
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+
+    .chart-wrapper {
+        width: 100%;
+        max-width: 600px;
+        height: 300px;
+        position: relative;
+    }
+
+    .card {
+        transition: transform 0.25s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+</style>
+
+@code {
+    private string symbol = string.Empty;
+    private string currentSymbol = string.Empty;
+    private decimal price;
+    private decimal prevPrice;
+    private bool isUp;
+    private DateTime lastUpdated;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RealtimeService.EnsureConnectedAsync();
+
+        // Lắng nghe tín hiệu realtime
+        RealtimeService.TradeReceived += async (sym, newPrice, time) =>
+        {
+            if (string.Equals(sym, currentSymbol, StringComparison.OrdinalIgnoreCase))
+            {
+                prevPrice = price;
+                price = newPrice;
+                isUp = price >= prevPrice;
+                lastUpdated = DateTime.Now;
+
+                await InvokeAsync(async () =>
+                {
+                    await UpdateChartAsync(price);
+                    StateHasChanged();
+                });
+            }
+        };
+    }
+
+    private async Task SearchSymbol()
+    {
+        if (string.IsNullOrWhiteSpace(symbol)) return;
+
+        currentSymbol = symbol.Trim().ToUpper();
+        price = 0;
+        prevPrice = 0;
+        isUp = true;
+        lastUpdated = DateTime.Now;
+
+        await RealtimeService.EnsureConnectedAsync();
+        await RealtimeService.UnsubscribeAllAsync();
+        await RealtimeService.SubscribeSymbolAsync(currentSymbol);
+
+        // Chờ service kết nối xong trước khi khởi tạo chart
+        await Task.Delay(300);
+
+        try
+        {
+            await JS.InvokeVoidAsync("initSearchChart", "searchChart", currentSymbol);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($" Error initializing chart: {ex.Message}");
+        }
+    }
+
+    private async Task UpdateChartAsync(decimal price)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("updateSearchChart", "searchChart", price);
+        }
+        catch (JSDisconnectedException)
+        {
+            Console.WriteLine(" Chart update skipped (circuit disconnected)");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($" Chart update error: {ex.Message}");
+        }
+    }
+}

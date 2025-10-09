@@ -1,0 +1,141 @@
+@page "/portfolio"
+
+<div class="container py-5">
+    <!-- HEADER -->
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary text-uppercase">My Investment Portfolio</h2>
+        <p class="text-secondary fs-5 w-75 mx-auto">
+            Track your stock and crypto performance in real time. Analyze your portfolio gains and losses below.
+        </p>
+        <div class="divider mx-auto mb-4"></div>
+    </div>
+
+    <!-- SUMMARY CARD -->
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+        <div class="card-body text-center py-3">
+            <h5 class="fw-semibold text-secondary mb-2">Total Portfolio Value</h5>
+            <h3 class="fw-bold text-success mb-0">$@TotalValue.ToString("N2")</h3>
+            <p class="small text-muted mb-0">Total Profit/Loss: 
+                <span class="@(TotalProfit >= 0 ? "text-success" : "text-danger") fw-bold">
+                    @($"{TotalProfit:+0.00;-0.00}")
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <!-- PORTFOLIO TABLE -->
+    <div class="table-responsive">
+        <table class="table table-hover align-middle text-center shadow-sm rounded-4 overflow-hidden">
+            <thead class="table-primary text-uppercase">
+                <tr>
+                    <th>Symbol</th>
+                    <th>Quantity</th>
+                    <th>Average Price ($)</th>
+                    <th>Current Price ($)</th>
+                    <th>Profit / Loss ($)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var asset in PortfolioList)
+                {
+                    var profit = (asset.Current - asset.Avg) * asset.Qty;
+                    <tr class="portfolio-row">
+                        <td class="fw-bold">@asset.Symbol</td>
+                        <td>@asset.Qty</td>
+                        <td>@asset.Avg.ToString("F2")</td>
+                        <td>@asset.Current.ToString("F2")</td>
+                        <td class="@(profit >= 0 ? "text-success fw-semibold" : "text-danger fw-semibold")">
+                            @($"{profit:+0.00;-0.00}")
+                            <i class="@(profit >= 0 ? "bi bi-graph-up-arrow" : "bi bi-graph-down-arrow") ms-1"></i>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- FOOTER SUMMARY -->
+    <div class="text-center mt-4">
+        <p class="text-secondary small">
+            Updated: @DateTime.Now.ToString("MMM dd, yyyy HH:mm") |
+            <i class="bi bi-currency-bitcoin text-warning"></i> Crypto data and
+            <i class="bi bi-bar-chart text-primary"></i> Stock data combined.
+        </p>
+    </div>
+</div>
+
+<style>
+    /* ====== GLOBAL ====== */
+    body, h1, h2, h3, h4, h5, p {
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    .divider {
+        width: 80px;
+        height: 4px;
+        background-color: #0d6efd;
+        border-radius: 10px;
+    }
+
+    /* ====== TABLE ====== */
+    .table {
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .table thead th {
+        background-color: #e3f2fd !important;
+        color: #0d6efd;
+        font-weight: 600;
+        border: none;
+        vertical-align: middle;
+    }
+
+    .table tbody tr {
+        transition: all 0.2s ease-in-out;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f8f9fa;
+        transform: scale(1.005);
+    }
+
+    .portfolio-row td {
+        vertical-align: middle;
+    }
+
+    /* ====== CARD ====== */
+    .card {
+        background-color: #ffffff;
+        transition: all 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @@media (max-width: 768px) {
+        .fs-5 {
+            font-size: 1rem !important;
+        }
+
+        table {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+@code {
+    record Asset(string Symbol, int Qty, decimal Avg, decimal Current);
+    List<Asset> PortfolioList = new()
+    {
+        new("AAPL", 20, 170.00m, 231.12m),
+        new("TSLA", 10, 185.30m, 218.50m),
+        new("BTCUSDT", 1, 95000.00m, 122000.00m)
+    };
+
+    decimal TotalValue => PortfolioList.Sum(a => a.Current * a.Qty);
+    decimal TotalProfit => PortfolioList.Sum(a => (a.Current - a.Avg) * a.Qty);
+}

@@ -1,0 +1,206 @@
+﻿@page "/"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<!-- ====== HERO CAROUSEL ====== -->
+<div id="carouselExampleCaptions" class="carousel slide shadow-lg rounded-4 overflow-hidden" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"></button>
+  </div>
+
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://i.pinimg.com/736x/a9/2a/af/a92aaf7afdcc998ac1f4170d0ce4f3bf.jpg" class="d-block w-100" height="700" alt="news-first">
+      <div class="carousel-caption d-md-block bg-dark bg-opacity-50 rounded-3 p-3">
+        <h4 class="fw-bold text-uppercase">AI Bubble Warning</h4>
+        <p>Global regulators express concern over tech stocks overheating</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="https://i.pinimg.com/1200x/94/c3/86/94c386042930397f06d117c58c2bea90.jpg" class="d-block w-100" height="700" alt="news-second">
+      <div class="carousel-caption d-md-block bg-dark bg-opacity-50 rounded-3 p-3">
+        <h4 class="fw-bold text-uppercase">Fed Cut Moved Up</h4>
+        <p>Shifts expected in Japan’s monetary and economic policies</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="https://www.reuters.com/resizer/v2/FJLA26SXMJLYNFI462YIEVFZFU.jpg?auth=ad72f132b2c9585212b5f0a6310f728c638dc4836ebf406e6bda00b6217e029a&width=720&quality=80"
+           class="d-block w-100" height="700" alt="news-third">
+      <div class="carousel-caption d-md-block bg-dark bg-opacity-50 rounded-3 p-3">
+        <h4 class="fw-bold text-uppercase">Africa Funds Boom</h4>
+        <p>South Africa attracts more than 100 proposals for its $500 million initiative.</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- ====== TOP STOCKS ====== -->
+<div class="container mt-5">
+  <h3 class="text-center fw-bold text-primary mb-4 border-bottom pb-2">Top 5 Stocks</h3>
+  <div class="row g-4 justify-content-center">
+    @foreach (var stock in TopStocks)
+    {
+      <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+        <div class="card stock-card border-0 shadow-sm rounded-4 p-3">
+          <h6 class="fw-semibold text-muted">@stock</h6>
+          <h5 class="@(PriceUp(stock) ? "text-success" : "text-danger") fw-bold mb-2">
+            @GetPrice(stock).ToString("F2")
+            <i class="@(PriceUp(stock) ? "bi bi-arrow-up" : "bi bi-arrow-down")"></i>
+          </h5>
+          <div class="chart-container mx-auto">
+            <canvas id="chart_@stock"></canvas>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- ====== TOP CRYPTOS ====== -->
+  <h3 class="text-center fw-bold text-primary mt-5 mb-4 border-bottom pb-2">Top 5 Cryptos</h3>
+  <div class="row g-4 justify-content-center">
+    @foreach (var crypto in TopCryptos)
+    {
+      <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+        <div class="card stock-card border-0 shadow-sm rounded-4 p-3">
+          <h6 class="fw-semibold text-muted">@crypto.Replace("BINANCE:", "")</h6>
+          <h5 class="@(PriceUp(crypto) ? "text-success" : "text-danger") fw-bold mb-2">
+            @GetPrice(crypto).ToString("F2")
+            <i class="@(PriceUp(crypto) ? "bi bi-arrow-up" : "bi bi-arrow-down")"></i>
+          </h5>
+          <div class="chart-container mx-auto">
+            <canvas id="chart_@crypto"></canvas>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- ====== FEATURED ARTICLE ====== -->
+  <div class="row align-items-center mt-5 gx-4">
+    <div class="col-md-6">
+      <img src="https://i.pinimg.com/1200x/94/c3/86/94c386042930397f06d117c58c2bea90.jpg"
+           class="img-fluid rounded-4 shadow-lg" alt="Stock Market Banner" />
+    </div>
+    <div class="col-md-6">
+      <h3 class="fw-bold text-dark mb-3">
+        US Banks Expect Victory in Capital Requirements
+      </h3>
+      <p class="text-secondary small">
+        WASHINGTON, Oct 2 (Reuters) - As President Donald Trump's regulators revamp bank rules, big lenders expect
+        their capital requirements could fall, in a stunning victory for the industry. Officials aim to cut red tape,
+        saying it’s hurting the U.S. economy, marking the most sweeping overhaul since the 2008 crisis.
+      </p>
+    </div>
+  </div>
+
+  <!-- ====== LATEST MARKET NEWS ====== -->
+  <div class="mt-5">
+    <h4 class="text-center fw-bold mb-3 text-primary">Latest Market News</h4>
+    <ul class="list-group shadow-sm rounded-4 overflow-hidden">
+      <li class="list-group-item">S&P 500 hits record high as tech leads rally.</li>
+      <li class="list-group-item">Investors eye Fed meeting for rate hints.</li>
+      <li class="list-group-item">Oil prices surge amid Middle East tensions.</li>
+      <li class="list-group-item">Tesla reports record quarterly deliveries.</li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  .carousel-item img {
+    object-fit: cover;
+  }
+
+  .carousel-caption {
+    bottom: 3rem;
+  }
+
+  .stock-card {
+    background-color: #fdfdfd;
+    transition: all 0.25s ease;
+  }
+
+  .stock-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .chart-container {
+    width: 100%;
+    height: 120px;
+  }
+
+  .list-group-item {
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    background-color: #fafafa;
+  }
+
+  h4, h3, p {
+    font-family: "Poppins", sans-serif !important;
+  }
+</style>
+
+@code {
+  private readonly string[] TopStocks = { "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA" };
+  private readonly string[] TopCryptos = { "BINANCE:BTCUSDT", "BINANCE:ETHUSDT", "BINANCE:BNBUSDT", "BINANCE:SOLUSDT", "BINANCE:DOGEUSDT" };
+  private readonly Dictionary<string, decimal> lastPrice = new();
+  private readonly Dictionary<string, decimal> prevPrice = new();
+  private bool initialized = false;
+
+  protected override async Task OnInitializedAsync()
+  {
+    await RealtimeService.EnsureConnectedAsync();
+
+    foreach (var symbol in TopStocks.Concat(TopCryptos))
+      await RealtimeService.SubscribeSymbolAsync(symbol);
+
+    RealtimeService.TradeReceived += async (symbol, price, time) =>
+    {
+      if (symbol == null) return;
+      prevPrice[symbol] = lastPrice.ContainsKey(symbol) ? lastPrice[symbol] : price;
+      lastPrice[symbol] = price;
+
+      await InvokeAsync(async () =>
+      {
+        await UpdateChartAsync(symbol, price);
+        StateHasChanged();
+      });
+    };
+  }
+
+  protected override async Task OnAfterRenderAsync(bool firstRender)
+  {
+    if (firstRender && !initialized)
+    {
+      initialized = true;
+      await JS.InvokeVoidAsync("initAllCharts", (object)TopStocks.Concat(TopCryptos).ToArray());
+    }
+  }
+
+  private decimal GetPrice(string symbol) => lastPrice.ContainsKey(symbol) ? lastPrice[symbol] : 0;
+  private bool PriceUp(string symbol) => !prevPrice.ContainsKey(symbol) || lastPrice[symbol] >= prevPrice[symbol];
+
+  private async Task UpdateChartAsync(string symbol, decimal price)
+  {
+    try
+    {
+      await JS.InvokeVoidAsync("updateChart", symbol, price);
+    }
+    catch (JSDisconnectedException)
+    {
+      Console.WriteLine($" Skipped JS update for {symbol}, circuit disconnected");
+    }
+  }
+}

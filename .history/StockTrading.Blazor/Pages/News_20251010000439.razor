@@ -1,0 +1,174 @@
+@page "/news"
+
+<div class="container py-5">
+    <!-- Header -->
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary text-uppercase mb-2">Financial News</h2>
+        <p class="text-secondary fs-5">Stay updated with the latest global market and economic headlines</p>
+        <div class="divider mx-auto mb-4"></div>
+    </div>
+
+    <!-- Featured News -->
+    <div class="featured-news card border-0 shadow-lg rounded-4 overflow-hidden mb-5">
+        <div class="row g-0">
+            <div class="col-md-7">
+                <img src="@NewsList[0].ImageUrl"
+                     alt="Featured news" class="img-fluid h-100 object-fit-cover" />
+            </div>
+            <div class="col-md-5 p-4 d-flex flex-column justify-content-center bg-light">
+                <h1 class="fw-bold text-dark mb-3 featured-title">@NewsList[0].Title</h1>
+                <p class="text-muted fs-6">@NewsList[0].Summary</p>
+                <small class="text-secondary mb-3">
+                    <i class="bi bi-clock me-1"></i> @NewsList[0].Time.ToString("MMM dd, yyyy HH:mm")
+                </small>
+                <a href="#" class="btn btn-outline-primary rounded-pill mt-auto align-self-start px-4 py-2">
+                    Read More <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid News -->
+    <div class="row g-4">
+        @foreach (var item in NewsList.Skip(1))
+        {
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="card news-card border-0 shadow-sm h-100 rounded-4 overflow-hidden">
+                    <div class="news-img-wrapper">
+                        <img src="@item.ImageUrl" alt="@item.Title" class="card-img-top object-fit-cover" height="220" />
+                    </div>
+                    <div class="card-body d-flex flex-column p-4">
+                        <h5 class="fw-bold text-dark mb-2">@item.Title</h5>
+                        <p class="text-muted flex-grow-1">@item.Summary</p>
+                        <small class="text-secondary mb-3 d-block">
+                            <i class="bi bi-clock me-1"></i> @item.Time.ToString("MMM dd, yyyy HH:mm")
+                        </small>
+                        <a href="#" class="stretched-link text-decoration-none text-primary fw-semibold">
+                            Read More <i class="bi bi-arrow-right-short"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    /* ====== GENERAL STYLING ====== */
+    body, h1, h2, h3, h4, h5, p {
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    .divider {
+        width: 80px;
+        height: 4px;
+        background-color: #0d6efd;
+        border-radius: 10px;
+    }
+
+    .object-fit-cover {
+        object-fit: cover;
+    }
+
+    /* ====== FEATURED NEWS ====== */
+    .featured-news img {
+        filter: brightness(95%);
+        transition: all 0.4s ease;
+    }
+
+    .featured-news:hover img {
+        transform: scale(1.03);
+        filter: brightness(100%);
+    }
+
+    .featured-title {
+        font-size: 1.8rem;
+        line-height: 1.4;
+    }
+
+    /* ====== NEWS CARD ====== */
+    .news-card {
+        transition: all 0.3s ease-in-out;
+        background-color: #ffffff;
+    }
+
+    .news-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .news-card img {
+        transition: transform 0.4s ease;
+    }
+
+    .news-card:hover img {
+        transform: scale(1.05);
+    }
+
+    /* ====== BUTTON ====== */
+    .btn-outline-primary {
+        border-width: 2px;
+        font-weight: 500;
+    }
+
+    .btn-outline-primary:hover {
+        background-color: #0d6efd;
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @@media (max-width: 768px) {
+        .featured-title {
+            font-size: 1.4rem;
+        }
+
+        .featured-news img {
+            height: 280px;
+            object-fit: cover;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .featured-news .col-md-5 {
+            padding: 1.5rem !important;
+        }
+    }
+</style>
+
+@code {
+    record NewsItem(string Title, string Summary, DateTime Time, string ImageUrl);
+
+    List<NewsItem> NewsList = new()
+    {
+        new("Fed Signals Rate Cut in 2025",
+            "Markets rally as Federal Reserve hints at potential rate cuts in early 2025, boosting investor confidence worldwide.",
+            DateTime.Now,
+            "https://i.pinimg.com/1200x/e3/67/90/e36790fa76f379b46d7f1aa57c05b127.jpg"),
+
+        new("Tech Stocks Lead Gains",
+            "NASDAQ surges as AI-driven optimism continues to push major tech firms to new highs.",
+            DateTime.Now.AddMinutes(-30),
+            "https://i.pinimg.com/736x/e5/db/5f/e5db5fda528cc982244442ad2f6a7670.jpg"),
+
+        new("Oil Prices Climb",
+            "Crude oil hits $90 amid renewed geopolitical tensions in the Middle East, raising inflation concerns.",
+            DateTime.Now.AddHours(-1),
+            "https://i.pinimg.com/1200x/f1/41/49/f141495636a34656068cef2c1ba3ccd7.jpg"),
+
+        new("Global Bond Yields Fall",
+            "Investors flock to safer assets as central banks hint at policy easing, sending yields downward.",
+            DateTime.Now.AddHours(-2),
+            "https://i.pinimg.com/1200x/b5/7b/6d/b57b6de2295eeec60686e01582100b56.jpg"),
+
+        new("Crypto Market Rebounds",
+            "Bitcoin tops $70,000 again as institutional investors return, signaling renewed confidence in digital assets.",
+            DateTime.Now.AddHours(-3),
+            "https://i.pinimg.com/736x/4b/a8/8b/4ba88baea63b1547c04b0bf5b254624a.jpg"),
+
+        new("China Manufacturing Grows",
+            "Chinese manufacturing PMI expands for the third consecutive month, easing fears of a slowdown.",
+            DateTime.Now.AddHours(-4),
+            "https://i.pinimg.com/736x/93/91/b4/9391b4a242e2fb7d0d86d62ba2b86f5a.jpg")
+    };
+}

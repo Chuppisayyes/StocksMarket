@@ -1,0 +1,203 @@
+@page "/markets"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+
+<div class="container py-5">
+    <!-- HEADER -->
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary text-uppercase">Global Markets Overview</h2>
+        <p class="text-secondary fs-5 w-75 mx-auto">
+            Track live movements across global equities and crypto assets. 
+            Stay ahead of trends shaping the markets today.
+        </p>
+        <div class="divider mx-auto mb-4"></div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="row g-4">
+        <!-- STOCK TABLE -->
+        <div class="col-lg-6 col-md-12">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h5 class="text-success fw-bold mb-0">
+                            <i class="bi bi-graph-up me-2"></i>Top Performing Stocks
+                        </h5>
+                        <span class="badge bg-light text-success border border-success">Equities</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle table-hover text-center">
+                            <thead class="table-success text-uppercase">
+                                <tr>
+                                    <th>Symbol</th>
+                                    <th>Price ($)</th>
+                                    <th>Change (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var s in StockList)
+                                {
+                                    <tr>
+                                        <td class="fw-bold">@s.Symbol</td>
+                                        <td>@s.Price.ToString("F2")</td>
+                                        <td class="@(s.Change >= 0 ? "text-success" : "text-danger") fw-semibold">
+                                            @($"{s.Change:+0.00;-0.00}%")
+                                            <i class="@(s.Change >= 0 ? "bi bi-arrow-up-short" : "bi bi-arrow-down-short")"></i>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRYPTO TABLE -->
+        <div class="col-lg-6 col-md-12">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h5 class="text-warning fw-bold mb-0">
+                            <i class="bi bi-currency-bitcoin me-2"></i>Top Cryptocurrencies
+                        </h5>
+                        <span class="badge bg-light text-warning border border-warning">Crypto</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle table-hover text-center">
+                            <thead class="table-warning text-uppercase">
+                                <tr>
+                                    <th>Symbol</th>
+                                    <th>Price ($)</th>
+                                    <th>Change (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var c in CryptoList)
+                                {
+                                    <tr>
+                                        <td class="fw-bold">@c.Symbol</td>
+                                        <td>@c.Price.ToString("F2")</td>
+                                        <td class="@(c.Change >= 0 ? "text-success" : "text-danger") fw-semibold">
+                                            @($"{c.Change:+0.00;-0.00}%")
+                                            <i class="@(c.Change >= 0 ? "bi bi-arrow-up-short" : "bi bi-arrow-down-short")"></i>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MARKET NEWS -->
+    <div class="mt-5">
+        <h4 class="fw-bold text-center text-primary mb-4">Latest Market Headlines</h4>
+        <div class="row g-4">
+            @foreach (var news in MarketNews)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden news-card">
+                        <img src="@news.Image" alt="@news.Title" class="object-fit-cover w-100" height="180" />
+                        <div class="card-body">
+                            <h6 class="fw-bold text-dark">@news.Title</h6>
+                            <p class="text-muted small">@news.Summary</p>
+                            <small class="text-secondary">
+                                <i class="bi bi-clock me-1"></i>@news.Time.ToString("MMM dd, yyyy HH:mm")
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    body, h1, h2, h3, h4, h5, p {
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    .divider {
+        width: 80px;
+        height: 4px;
+        background-color: #0d6efd;
+        border-radius: 10px;
+    }
+
+    .card {
+        transition: all 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .table {
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 0.95rem;
+    }
+
+    .table thead th {
+        font-weight: 600;
+    }
+
+    .news-card img {
+        transition: transform 0.4s ease;
+    }
+
+    .news-card:hover img {
+        transform: scale(1.05);
+    }
+
+    @@media (max-width: 768px) {
+        .fs-5 {
+            font-size: 1rem !important;
+        }
+    }
+</style>
+
+@code {
+    record MarketData(string Symbol, decimal Price, decimal Change);
+    record NewsItem(string Title, string Summary, string Image, DateTime Time);
+
+    private List<MarketData> StockList = new()
+    {
+        new("AAPL", 231.12m, 1.25m),
+        new("MSFT", 380.45m, 0.78m),
+        new("TSLA", 218.56m, -0.56m),
+        new("GOOGL", 145.12m, 0.92m)
+    };
+
+    private List<MarketData> CryptoList = new()
+    {
+        new("BTCUSDT", 122450.50m, 2.35m),
+        new("ETHUSDT", 4478.10m, 1.18m),
+        new("BNBUSDT", 1148.22m, -0.28m),
+        new("DOGEUSDT", 0.249m, 1.72m)
+    };
+
+    private List<NewsItem> MarketNews = new()
+    {
+        new("US Inflation Eases in September", 
+            "CPI data shows cooling inflation, fueling expectations of a Fed rate cut.", 
+            "https://i.pinimg.com/1200x/79/fe/fe/79fefed25770847d49295471adedb401.jpg", 
+            DateTime.Now),
+
+        new("Bitcoin Crosses $120,000 Mark", 
+            "Crypto investors celebrate as BTC rallies to new yearly highs driven by ETF inflows.", 
+            "https://i.pinimg.com/1200x/3a/e0/11/3ae0117e8923ec4237993ca5520d0d48.jpg", 
+            DateTime.Now.AddHours(-1)),
+
+        new("Tech Stocks Rally Amid AI Boom", 
+            "NASDAQ surges as investors pour into AI-related equities and chipmakers.", 
+            "https://i.pinimg.com/736x/5c/e8/0d/5ce80d91388fd70cfc2d262d4841cce3.jpg", 
+            DateTime.Now.AddHours(-2))
+    };
+}

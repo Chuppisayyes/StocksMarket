@@ -51,3 +51,4 @@ E:\New folder\StockTrading.Blazor\obj\Debug\net8.0\refint\StockTrading.Blazor.dl
 E:\New folder\StockTrading.Blazor\obj\Debug\net8.0\StockTrading.Blazor.pdb
 E:\New folder\StockTrading.Blazor\obj\Debug\net8.0\StockTrading.Blazor.genruntimeconfig.cache
 E:\New folder\StockTrading.Blazor\obj\Debug\net8.0\ref\StockTrading.Blazor.dll
+E:\New folder\StockTrading.Blazor\obj\Debug\net8.0\scopedcss\Pages\Index.razor.rz.scp.css

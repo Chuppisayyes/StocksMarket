@@ -1,3 +1,8 @@
+/* _content/StockTrading.Blazor/Pages/Index.razor.rz.scp.css */
+h4[b-pc8myrqv3k], p[b-pc8myrqv3k] {
+    font-family: "Poppins", sans-serif !important;
+
+}
 /* _content/StockTrading.Blazor/Shared/Footer.razor.rz.scp.css */
 /* _content/StockTrading.Blazor/Shared/MainLayout.razor.rz.scp.css */
 *[b-z3l040xznt] {
@@ -10,7 +15,8 @@
     background-color: #F2EFE7;
 
     .main-content {
-        margin-top: 100px !important;
+        padding-top: 80px !important;
+        margin-top: 0px !important;
     }
 }
 /* _content/StockTrading.Blazor/Shared/NavMenu.razor.rz.scp.css */

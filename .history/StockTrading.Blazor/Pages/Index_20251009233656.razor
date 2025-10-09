@@ -1,0 +1,65 @@
+﻿@page "/"
+@using StockTrading.Blazor.Services
+@inject FinnhubRealtimeService RealtimeService
+@inject IJSRuntime JS
+
+<div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+  <div class="container">
+
+  </div>
+</div>
+
+
+@code {
+  private readonly string[] TopStocks = { "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA" };
+  private readonly string[] TopCryptos = { "BINANCE:BTCUSDT", "BINANCE:ETHUSDT", "BINANCE:BNBUSDT", "BINANCE:SOLUSDT",
+"BINANCE:DOGEUSDT" };
+  private readonly Dictionary<string, decimal> lastPrice = new();
+  private readonly Dictionary<string, decimal> prevPrice = new();
+  private bool initialized = false;
+
+  protected override async Task OnInitializedAsync()
+  {
+    await RealtimeService.EnsureConnectedAsync();
+
+    foreach (var symbol in TopStocks.Concat(TopCryptos))
+      await RealtimeService.SubscribeSymbolAsync(symbol);
+
+    RealtimeService.TradeReceived += async (symbol, price, time) =>
+    {
+      if (symbol == null) return;
+      prevPrice[symbol] = lastPrice.ContainsKey(symbol) ? lastPrice[symbol] : price;
+      lastPrice[symbol] = price;
+
+      await InvokeAsync(async () =>
+  {
+      await UpdateChartAsync(symbol, price);
+      StateHasChanged();
+    });
+    };
+  }
+
+  protected override async Task OnAfterRenderAsync(bool firstRender)
+  {
+    if (firstRender && !initialized)
+    {
+      initialized = true;
+      await JS.InvokeVoidAsync("initAllCharts", (object)TopStocks.Concat(TopCryptos).ToArray());
+    }
+  }
+
+  private decimal GetPrice(string symbol) => lastPrice.ContainsKey(symbol) ? lastPrice[symbol] : 0;
+  private bool PriceUp(string symbol) => !prevPrice.ContainsKey(symbol) || lastPrice[symbol] >= prevPrice[symbol];
+
+  private async Task UpdateChartAsync(string symbol, decimal price)
+  {
+    try
+    {
+      await JS.InvokeVoidAsync("updateChart", symbol, price);
+    }
+    catch (JSDisconnectedException)
+    {
+      Console.WriteLine($"⚠️ Skipped JS update for {symbol}, circuit disconnected");
+    }
+  }
+}
